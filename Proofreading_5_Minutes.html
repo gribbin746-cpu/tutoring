@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 minute proofread · Noof</title>
+<style>
+:root{color-scheme:light;--navy:#102e4b;--navy-ink:#10283f;--blue:#214d76;--bg:#f4f6f8;--ink:#182938;--muted:#536476;--border:#d6e0e8;--line:#e7edf2;--soft:#edf3f8;--gold:#ac863a;--ok:#226543;--ok-bg:#eaf4ed;--err:#9c312d;--err-bg:#faecea;--warn:#805318;--warn-bg:#fbf1df;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--read:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+h1,h2,p{margin:0}h1,h2{color:var(--navy-ink);font-family:var(--read);line-height:1.2}
+h1{font-size:clamp(1.6rem,4vw,2.1rem)}h2{font-size:1.25rem;margin:26px 0 8px}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid #926914;outline-offset:3px}
+a{color:var(--blue);text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold)}
+.top div{max-width:860px;margin:auto;min-height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top a{color:#fff;font:600 1.2rem var(--read);text-decoration:none}
+#clock{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}#clock.low{color:#ffc9c0}
+main{max-width:860px;margin:auto;padding:24px 16px 60px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:clamp(16px,3vw,26px)}
+.card p+p{margin-top:8px}.muted{color:var(--muted);font-size:.9rem}
+.btn{min-height:44px;padding:9px 18px;border:1px solid var(--navy);border-radius:7px;background:var(--navy);color:#fff;font-weight:650}
+.btn.ghost{background:#fff;color:var(--navy-ink);border-color:var(--border);text-decoration:none;display:inline-flex;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+#editor{display:block;width:100%;min-height:60vh;margin-top:14px;padding:18px;border:1px solid #b9c7d3;border-radius:9px;background:#fff;color:var(--ink);font:18px/1.8 var(--read);resize:vertical}
+.score{font:600 2.6rem/1 var(--read);color:var(--navy-ink)}.score small{font-size:1.2rem;color:var(--muted)}
+.item{border-top:1px solid var(--line);padding:11px 0}.item p{overflow-wrap:anywhere}
+.was{background:var(--err-bg);color:var(--err);padding:1px 5px;border-radius:4px}.now{background:var(--ok-bg);color:var(--ok);padding:1px 5px;border-radius:4px}.same{background:var(--warn-bg);color:var(--warn);padding:1px 5px;border-radius:4px}
+.tag{font-size:.78rem;font-weight:700;color:var(--muted)}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}summary{cursor:pointer;font-weight:650;color:var(--navy-ink)}
+.full{white-space:pre-wrap;font:17px/1.8 var(--read);margin-top:12px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="top"><div><a id="home" href="index.html">Noof</a><span id="clock" role="timer" hidden>5:00</span></div></header>
+<main>
+<section id="start" class="card">
+  <h1>5 minute proofread</h1>
+  <p style="margin-top:12px">Pretend you wrote this and you have five minutes left in the test. Fix the mistakes in the text.</p>
+  <p>Some parts look wrong but they're fine, so don't change everything.</p>
+  <p class="muted" id="past" hidden></p>
+  <div class="row"><button class="btn" id="go">Start</button></div>
+</section>
+<section id="work" hidden>
+  <p class="muted" id="kind"></p><h1 id="title"></h1>
+  <textarea id="editor" aria-label="Text to proofread" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
+  <div class="row"><button class="btn" id="finish">I'm done</button></div>
+</section>
+<section id="result" class="card" hidden>
+  <p class="muted" id="rkind"></p>
+  <p class="score" id="score"></p>
+  <p class="muted" id="sent" role="status" style="margin-top:8px"></p>
+  <div id="missed"></div><div id="extra"></div>
+  <details><summary>What you fixed</summary><div id="fixed"></div></details>
+  <details><summary>The whole text, fixed</summary><div class="full" id="full"></div></details>
+  <div class="row"><button class="btn" id="again">Do another one</button><a class="btn ghost" id="back" href="index.html">Back to dashboard</a></div>
+</section>
+</main>
+<script>
+'use strict';
+const API='https://script.google.com/macros/s/AKfycbyY7uCEPmhqsTrgaKwMR0M-i0X1nsDmov-HoxdnAlGEzDJMjZdhbgsOEjDwDaBETym_9g/exec';
+const PAPER='proofreading-5min';
+const LIMIT=5*60*1000, howMany=()=>13+Math.floor(Math.random()*3);
+// Words each student has really misspelt. Add more as right:wrong.
+const WORDS={"ehan": {"accessible": "accesible", "activity": "acitivity", "advice": "adivse", "address": "adress", "annual": "anual", "available": "availabe", "because": "becuase", "business": "busines", "clutching": "cltuching", "community": "commmunity", "complete": "compelte", "components": "componants", "conscious": "concious", "connection": "conenction", "decision": "descision", "demented": "dimented", "dinosaur": "dinosour", "distracted": "disctracted", "disappeared": "dissapeared", "disappointed": "dissappointed", "during": "durign", "expected": "excpected", "experimenting": "expirimenting", "foundation": "fountation", "friends": "frineds", "government": "governement", "happened": "happend", "highly": "higly", "hundreds": "hundres", "immersed": "immeresed", "implementing": "implimenting", "independence": "indepeondence", "ingredients": "ingeredients", "interest": "intrest", "journeys": "journies", "learning": "learing", "levels": "leavels", "long": "logn", "maintaining": "maintaing", "minutes": "mintues", "necessary": "necsessary", "ninth": "nineth", "occurred": "occured", "opinion": "opinioin", "opportunity": "oppurtunity", "outside": "oustide", "pedestrian": "pedestian", "planetarium": "planterium", "possession": "possesion", "principal": "prinicpal", "equipment": "quipment", "recipes": "recipies", "resources": "rescources", "restaurant": "resturaunt", "rhythmic": "rythmic", "safety": "saftey", "several": "serveral", "shield": "sheild", "someone": "somone", "strongly": "stronly", "successful": "succesful", "subjects": "sujects", "surprising": "suprising", "surprise": "suprise", "thirty": "thrity", "unprecedented": "unprecidented", "which": "wich", "writing": "writign", "received": "recieved", "renovation": "rennovation", "unnecessary": "uneccesary"}, "mithran": {"absolutely": "absloutly", "activities": "activites", "appreciate": "apprecitate", "atmosphere": "atmosfere", "because": "becauce", "beginning": "begining", "believe": "belive", "celestial": "celectial", "ceiling": "celing", "coming": "comming", "conclusion": "concusion", "constellations": "constelations", "continuously": "continuesly", "conversation": "converstaion", "disappear": "disapear", "disappointing": "disapointing", "disappointed": "disapointed", "distraction": "distratsion", "enthusiastically": "enthusiasticly", "environmental": "enviromental", "equipment": "equitment", "everybody": "everbody", "example": "expample", "expensive": "expensuve", "extremely": "extreamly", "finally": "finaly", "forty": "fourty", "guard": "gaurd", "getting": "geting", "happened": "happned", "homework": "homwork", "important": "imorpotant", "improvement": "improvemnet", "language": "languge", "memories": "memeries", "neighbours": "neigbours", "neighbour": "neigbour", "occurred": "occured", "opportunities": "oppurtunities", "panic": "panick", "people": "peopl", "perseverance": "perserverence", "practising": "practing", "questioning": "qustioning", "receive": "recieve", "responsibility": "responsibilty", "scenarios": "scenerios", "second": "seond", "struggling": "stuggling", "surprise": "suprise", "suspicious": "suspicous", "teammates": "teamates", "terrified": "terified", "tried": "tryed", "unnecessary": "unneccesary", "unusual": "unusal", "weird": "wierd"}};
+const TEXTS=[{"title": "A crossing on Banksia Road", "kind": "Letter", "parts": ["Dear Mr Okafor,\n\nI am writing to ask the council to put a pedestrian crossing outside our school on Banksia Road. Every morning, hundreds of students cross there during the busiest half hour of the day, and many drivers ", ["does not slow down", ["do not slow down", "don't slow down"], "G", "Drivers is plural, so it takes do."], ".\n\nLast Thursday, my younger brother was halfway across when a van came around the corner. The driver ", ["braked, he", ["braked, but he"], "J", "These are two whole sentences. A comma can't hold them together."], " stopped only a second before hitting him. Nobody was hurt, but it happened so fast that people on the footpath screamed. ", ["My brothers hands", ["My brother's hands"], "A", "The hands belong to your brother."], " shook all the way to class, and he ", ["has refused walk", ["has refused to walk"], "X", "The word \"to\" is missing."], " to school since then.\n\nI understand that a crossing is expensive and that the council has several other roads to look after. ", ["However the school", ["However, the school"], "C", "However needs a comma after it at the start of a sentence."], " already has a crossing guard who would be happy ", ["to to help", ["to help"], "X", "To is there twice."], ". People in our street believe that a smaller change could also work. Painting the road and ", ["raising the speed limit", ["lowering the speed limit", "reducing the speed limit", "dropping the speed limit", "cutting the speed limit"], "M", "Raising it would make cars go faster. That is the opposite of what the letter wants."], " to thirty would cost far ", ["less then", ["less than"], "W", "Than compares two things. Then is about time."], " a set of lights, and it could be finished before Term 2 begins.\n\nIt is necessary to act soon because the new building opens in April. Another ninety students ", ["will using", ["will be using", "will use"], "X", "The word \"be\" is missing."], " the same road, so the danger will only ", ["decrease", ["increase", "grow", "get worse"], "M", "More students on the same road means more danger."], ".\n\nCould the council please send someone to watch the road between half past eight and nine one ", ["morning.", ["morning?"], "P", "It is a question."], " It would take only thirty minutes, and I believe it would make the decision easy.\n\n", ["Yours Sincerely", ["Yours sincerely"], "P", "Only the first word of a sign off gets a capital."], ",\nLeila Haidar"]}, {"title": "Bees move into school canteen", "kind": "Newspaper report", "parts": ["By Tara Nguyen\n\nStudents at Wattle Park Public School missed out on hot lunches on Tuesday after a swarm of bees settled above the canteen door.\n\nThe canteen manager, Mrs Rossi, noticed the bees at 8.15 am. ", ["When she saw how many there were she", ["When she saw how many there were, she"], "C", "Put a comma where the When part ends and the main sentence begins."], " closed the building immediately and called a local beekeeper. By recess, the area outside the canteen had been fenced off and teachers ", ["was guiding", ["were guiding"], "G", "Teachers is plural, so it takes were."], " students through the side gate.\n\n\"I heard the humming before I saw ", ["anything\" Mrs Rossi", ["anything,\" Mrs Rossi"], "P", "You need a comma before the speech marks close."], " said. \"There were so many of them that the whole doorway looked brown.\"\n\nThe beekeeper, Daniel Cho, explained that swarms are ", ["usually dangerous because", ["usually calm because", "usually not dangerous because", "not usually dangerous because", "rarely dangerous because", "safe because", "gentle because", "harmless because", "peaceful because"], "M", "He says they have nothing to guard, so he must mean they are calm."], " they have no hive to guard. It is unusual for them to settle somewhere so noisy. He put on his safety equipment, placed a wooden box beneath the bees and waited for the queen to walk inside. Several minutes later, the rest of the swarm ", ["had followed she", ["had followed her", "followed her"], "G", "It should be her, the same way you would say followed him."], ". Nobody was stung.\n\nThe bees have since been moved to ", ["Mr Chen's farm", ["Mr Cho's farm", "Daniel Cho's farm"], "M", "His name is Daniel Cho. Check that names stay the same."], ", where they will have plenty of flowers. He has offered to bring a jar of ", ["there honey", ["their honey"], "W", "The honey belongs to them, so it is their."], " back to the school in spring.\n\nSome students were disappointed about lunch, but most of them were ", ["more interested the", ["more interested in the"], "X", "The word \"in\" is missing."], " bees. Principal Anita Shah thanked ", ["everybody who they stayed", ["everybody who stayed", "everybody who had stayed"], "X", "There is an extra word. Who already does the job of they."], " calm. She said it was a surprise nobody could have planned for, and that the canteen would ", ["reopen on wednesday", ["reopen on Wednesday"], "P", "Days of the week need a capital."], ".\n\nThe school will check the roof for gaps before the end of term, because bees sometimes return to the same place. Families who have questions about refunds ", ["can contact the the office", ["can contact the office"], "X", "The is there twice."], ". The ", ["school's number is on it's", ["school's number is on its"], "A", "It's means it is. The website belongs to the school, so it is its."], " website."]}, {"title": "Open the library at lunch", "kind": "Speech", "parts": ["Good morning, teachers and students.\n\nPut your hand up if you have ever spent a wet lunchtime sitting on a classroom floor. I thought so. Now think about the library, which is warm, quiet and locked. I believe our library should be open every lunchtime, and I only need two minutes to tell you why.\n\nFirst, some people need a quiet place. My friend Adam started here in Term 1 and ", ["he did'nt know", ["he didn't know"], "A", "The apostrophe goes where the o was, in not."], " anybody. For three weeks, he walked around the oval by himself until the bell rang. ", ["If the library had been open he", ["If the library had been open, he"], "C", "Put a comma where the If part ends."], " would have had somewhere to go and something to do. He is here today, and he has plenty of friends now, but the beginning was ", ["harder than it needed be", ["harder than it needed to be"], "X", "The word \"to\" is missing."], ".\n\nSecond, not everybody can finish homework at home. Some of us share a bedroom, and some of us ", ["looks after", ["look after"], "G", "Some of us is plural, so it takes look."], " younger brothers and sisters. Twenty minutes at lunch is not a long time, but it is enough to finish a page of maths or ask someone a question.\n\nYou might be thinking that the librarian deserves a lunch break too. You are right, and nobody is asking her to ", ["take one", ["give it up", "miss it", "give one up", "lose it", "skip it", "miss one", "skip one"], "M", "She already takes a lunch break. Nobody is asking her to lose it."], ". Year 6 students could run the desk in pairs, and a different teacher could ", ["check in at them", ["check in on them", "check on them"], "G", "You check in on people."], " each day. We already do this with the sports equipment, and ", ["it work well", ["it works well", "it has worked well"], "G", "It is singular, so it takes works."], ".\n\nWe have twelve thousand books behind that ", ["door, most", ["door, and most"], "J", "These are two whole sentences. A comma can't hold them together."], " of them have not been opened this year. Imagine what we would ", ["loose if", ["lose if"], "W", "Loose means not tight. Lose is the opposite of find."], " they stayed there.\n\nSo here is what I am asking. There is a list on the library ", ["door, Write your", ["door. Write your", "door, so write your"], "P", "That is the end of the sentence, so it needs a full stop."], " name on it before Friday, and ", ["help us to keep the library closed", ["help us to open the library", "help us to get the library open", "help us to keep the library open", "help us open the library"], "M", "The whole speech is about opening it."], ".\n\nThank you."]}, {"title": "First night at the farm", "kind": "Diary entry", "parts": ["Dear Diary,\n\nI am writing this under a blanket with Nan's torch, which keeps flickering, because there is no power and it is extremely dark. I did not know the dark could be this big. At home there is always a streetlight or ", ["a neighbours television", ["a neighbour's television"], "A", "The television belongs to the neighbour."], ", but here I can't even see my own hand.\n\nWe got here just before five. Pop was already at the gate, waving his hat as if we might ", ["drive passed him", ["drive past him"], "W", "Passed is something you did. Past is where you go."], ". He has got thinner since winter, and nobody said anything about it. Mum hugged him for ", ["a longer time than usually", ["a longer time than usual", "longer than usual"], "G", "Than usual is the phrase."], ".\n\nAfter dinner, Nan finally let me help with the calf. Her name is Biscuit and she is only nine days old. Her mother won't feed her, so somebody has to do it with a bottle every four ", ["hours even", ["hours, even"], "C", "Pause before even. It is an extra bit added on the end."], " in the middle of the night. I thought she would be gentle, but she pulled so hard that I nearly ", ["fell of the", ["fell off the"], "W", "Of and off are different words. You fall off something."], " bucket. Nan laughed for several minutes and had to sit down.\n\nThen the storm ", ["came, the lights", ["came, and the lights"], "J", "These are two whole sentences. A comma can't hold them together."], " went out. The rain on the tin roof was so loud that we ", ["had to whisper", ["had to shout", "had to yell"], "M", "You wouldn't whisper if the rain was that loud."], " to hear each other, and the dog ", ["hided under", ["hid under"], "G", "Hide becomes hid."], " the table and refused to come out. I was terrified for about a minute. Pop just kept ", ["playing his cards as nothing", ["playing his cards as if nothing", "playing his cards like nothing"], "X", "The word \"if\" is missing."], " had happened.\n\nI tried to ask Mum if he is sick. She said we would talk about it tomorrow, ", ["witch means yes", ["which means yes"], "W", "A witch has a broom. You need which."], ".\n\nIt is nearly eleven now, so Biscuit needs feeding again at about three. I asked Pop to wake me up. He said I would regret it, and then ", ["he he set", ["he set"], "X", "He is there twice."], " an alarm for both of us.\n\nGoodnight, Diary. I hope three o'clock comes slowly."]}, {"title": "Harbour Lights Planetarium", "kind": "Review", "parts": ["Harbour Lights Planetarium opened in the old ferry terminal last month, and I went on the first Saturday of the holidays with my cousin Rami. It is a good afternoon out for anyone over eight, ", ["although it's café", ["although its café"], "A", "It's means it is. The café belongs to the planetarium, so it is its."], " needs some work.\n\nThe main attraction is the dome show, which lasts for forty minutes. ", ["As the lights faded the", ["As the lights faded, the"], "C", "Put a comma where the As part ends."], " ceiling disappeared and hundreds of stars came out above us. The guide, Priya, pointed out the Southern Cross and then showed us how sailors used it to find their way. She ", ["speaked slowly", ["spoke slowly"], "G", "Speak becomes spoke."], " and left long gaps, so the atmosphere stayed calm. My favourite part was a journey past the rings of Saturn. It was so smooth that the man next to us ", ["held on his seat", ["held on to his seat", "held onto his seat"], "X", "The word \"to\" is missing."], ".\n\nDownstairs, there are twelve activities, and most of them are worth trying. You can lift a piece of real meteorite, which is ", ["much more heavier than", ["much heavier than", "heavier than"], "G", "Heavier already means more heavy."], " it looks. You can also steer a small rover across a tray of red sand. However, two of the machines were ", ["broken, nobody", ["broken, and nobody"], "J", "These are two whole sentences. A comma can't hold them together."], " had put up a sign, so people kept queuing for them.\n\nThe café was the weak point. We waited ", ["twenty minutes for to", ["twenty minutes for"], "X", "There is an extra word here."], " two sandwiches, and the only ", ["desert left", ["dessert left"], "W", "A desert is full of sand. Dessert has two s's, like sweet stuff."], " was a banana. I ", ["would recommend eating there", ["would recommend eating before you go", "would not recommend eating there", "wouldn't recommend eating there", "not recommend eating there", "avoid eating there", "recommend eating somewhere else", "recommend not eating there", "recommend eating elsewhere", "recommend eating first", "recommend bringing your own lunch", "recommend bringing lunch"], "M", "It just said the café was the weak point, so this can't be a recommendation."], ".\n\nTickets are $12 for children and $18 for adults. The dome ", ["seats is comfortable", ["seats are comfortable", "seat is comfortable"], "G", "Seats is plural, so it takes are."], ", but the room gets cold, so take a jumper. It is not expensive for a whole afternoon, and it is quieter during the week. Children under five might find the dark frightening.\n\nI give it four stars out of five. Go for the dome show, ", ["stay for the meteorite, and bring you own", ["stay for the meteorite, and bring your own"], "W", "Your is the one that shows it belongs to you."], " lunch."]}, {"title": "Should students choose where they sit?", "kind": "Discussion", "parts": ["In most classrooms, the teacher decides where everyone sits. Some people believe students should make that decision ", ["themself", ["themselves"], "G", "Students is plural, so it is themselves."], ", while others argue that a seating plan helps everyone to learn. Both sides have sensible reasons for their opinion.\n\nThose who support choice say that students work better when they feel comfortable. ", ["A student who sit next", ["A student who sits next"], "G", "One student sits."], " to a friend may be more willing to ask a question or admit that they are confused. This can matter most at the beginning of the year, when a new student ", ["may knows nobody", ["may know nobody"], "G", "After may, the verb stays plain."], ". Choosing a seat is also a small ", ["responsibility and students", ["responsibility, and students"], "C", "Put a comma before and when it joins two whole sentences."], " may learn from getting it wrong.\n\nOn the other hand, friends can be a distraction during quiet work. If two students talk through a lesson, the people around them ", ["loose that time", ["lose that time"], "W", "Loose means not tight. Lose is the opposite of find."], " as well. There is also the question of who gets left out. When everybody chooses, somebody is usually chosen last, and that can be ", ["harder then sitting", ["harder than sitting"], "W", "Than compares two things. Then is about time."], " with a stranger. A seating plan is less personal, because ", ["nobody has been rejected, the teacher", ["nobody has been rejected. The teacher", "nobody has been rejected, as the teacher", "nobody has been rejected, since the teacher"], "J", "These are two whole sentences. A comma can't hold them together."], " simply put the names in order.\n\nWhich side is stronger may depend on the ", ["students age", ["students' age", "student's age", "students' ages"], "A", "The age belongs to the students, so it needs an apostrophe."], " and the task. Choice seems to suit older students and group projects, where people already know how they work best. A plan may suit younger classes, or the first few weeks of a year, ", ["when nobody know", ["when nobody knows"], "G", "Nobody is singular, so it takes knows."], " each other yet.\n\nOne possible answer is to use both. A teacher could set the seats ", ["for first month", ["for the first month"], "X", "The word \"the\" is missing."], " and then let students choose, as long as ", ["the the work", ["the work"], "X", "The is there twice."], " gets done. If the noise went up and ", ["the work improved", ["the work got worse", "the work did not improve", "the work didn't improve", "suffered", "dropped", "went down", "stopped", "did not get done", "didn't get done", "slowed down"], "M", "If the work improved, there would be no reason to bring the plan back."], ", the plan could come back. The best seat is probably ", ["the one were", ["the one where"], "W", "Were is a verb. You need where, for a place."], " a student learns the most, and that will not be the same seat for everyone."]}, {"title": "The last ferry", "kind": "Narrative", "parts": ["The last ferry left at six, and I had four dollars and ten minutes.\n\nI counted the coins again, as if that would help. The sign in the window said $5.20. Behind me, the water slapped at the wharf and a gull dragged a chip bag across the boards. There was nobody else outside the ticket office, and it was getting dark.\n\n", ["\"Are you getting on.\" asked", ["\"Are you getting on?\" asked"], "P", "It is a question, so it needs a question mark."], " the woman in the booth. She did not look up from her crossword.\n\n\"I'm a bit short,\" I said.\n\n\"How short?\"\n\nI opened my hand. ", ["She lent across", ["She leant across", "She leaned across"], "W", "Lent is what you do with money. She leant."], " the counter and looked at the coins, and then at my school jumper, and then at the bandage on my knee, which was Mum's work and mostly tape. For a second she looked suspicious.\n\n\"Where's your bus pass?\"\n\n\"In my ", ["bag, my", ["bag, and my"], "J", "These are two whole sentences. A comma can't hold them together."], " bag is on the bus.\"\n\nThe corner of her mouth moved. Out on the harbour, the ferry gave one long blast, and my stomach dropped as if someone had cut a rope. I tried not to panic. I thought of Mum on the other side, watching ", ["every face that come", ["every face that came", "every face that comes"], "G", "One face came. The story is in the past."], " down the ramp until there were no more faces.\n\n\"", ["You're knee is", ["Your knee is"], "W", "You're means you are. The knee belongs to you."], " bleeding,\" the woman said.\n\nI looked down. It was. ", ["While I was looking something", ["While I was looking, something"], "C", "Put a comma where the While part ends."], " clicked, and when I looked up there was a ticket on the counter, curled like a leaf. She had already ", ["went back", ["gone back"], "G", "After had, it is gone."], " to her crossword.\n\n\"I'll pay you back tomorrow,\" I said.\n\n\"Six letters,\" she said. \"'A debt ", ["that is isn't", ["that isn't", "that is not"], "X", "There is an extra word."], " owed.' Starts with F.\"\n\nI ran. The ramp was already ", ["going down", ["going up", "lifting", "rising", "being lifted", "coming up"], "M", "If it was going down he could walk on. It must have been lifting."], ", and a man in an orange vest shouted something and then, to my surprise, held out his arm. The gap was as wide as a desk. I jumped it.\n\n", ["It wasnt until", ["It wasn't until"], "A", "The apostrophe stands in for the o in not."], " we were halfway across, with the city lights ", ["coming on one one", ["coming on one by one"], "X", "The word \"by\" is missing."], ", that I worked it out. I counted the letters on my fingers twice, to be certain.\n\nFavour, I thought."]}, {"title": "Starting an instrument", "kind": "Advice sheet", "parts": ["So you have picked an instrument. Good. Here is what I wish somebody had told me before I started the cello in Year 3.\n\nPractise for ten minutes, not an hour\n\n", ["It is better practise", ["It is better to practise"], "X", "The word \"to\" is missing."], " for ten minutes every day than for an hour on Sunday. Your fingers forget things ", ["quicker then you", ["quicker than you"], "W", "Than compares two things. Then is about time."], " think. Pick a time that already exists, such as straight after breakfast, so you don't have to make a new decision every day.\n\nStart with the hard bit\n\nMost people play the part they already know because it sounds nice. ", ["That feels good but it", ["That feels good, but it"], "C", "Put a comma before but when it joins two whole sentences."], " doesn't teach you much. Find the two bars that keep going wrong and play them as ", ["fast as you can", ["slowly as you can", "slow as you can"], "M", "You won't fix a hard bit by rushing it, and the next line says to speed up later."], ". Once you are getting them right five times in a row, speed them up a little.\n\nExpect a bad week\n\nEverybody has one. Mine was the week before my first concert, when I ", ["couldn't hardly play", ["could hardly play", "couldn't play", "could barely play", "hardly could play"], "G", "Hardly already means almost not, so you don't need couldn't as well."], " a scale during my lesson without stopping. I was certain I had got worse. My teacher said that ", ["your ears improves", ["your ears improve", "your ear improves"], "G", "Ears is plural, so it takes improve."], " before your hands do, so you start hearing mistakes that were always there. It is an annoying stage, which nobody enjoys, but it is a good sign.\n\nLook after it\n\nInstruments are expensive to fix. Don't leave yours in a hot ", ["car, the glue", ["car, because the glue"], "J", "These are two whole sentences. A comma can't hold them together."], " can melt. Wipe the strings when you finish. If something snaps, ", ["don't try fix it", ["don't try to fix it"], "X", "The word \"to\" is missing."], " with tape. I did, and it cost more than I expected. It also cost more than a new string ", ["would of", ["would have", "would've"], "W", "It sounds like of, but it is have."], ".\n\nPlay for somebody\n\nIt doesn't have to be a concert. Play for your ", ["grandparents, you're dog", ["grandparents, your dog"], "W", "You're means you are. The dog belongs to you."], " or the neighbours, if they are brave. Playing in front of ", ["people are different", ["people is different"], "G", "Playing is the subject, and it is singular."], " from playing alone, and the only way to get used to it is to do it.\n\n", ["Good luck, and dont", ["Good luck, and don't"], "A", "The apostrophe stands in for the o in not."], " give up before Term 2. That is usually when it finally ", ["starts sound like", ["starts to sound like"], "X", "The word \"to\" is missing."], " music."]}];
+const TYPES={S:'Spelling',C:'Commas',J:'Joined sentences',A:'Apostrophes',G:'Grammar',X:'Missing or extra words',W:'Wrong word',M:'Meaning',P:'Full stops, capitals and speech marks'};
+const SNEAKY='XWM';
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const student=(params.get('student')||'').trim().toLowerCase();
+const STORE='noof_proofread5_v1_'+(student||'guest');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+
+function load(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.v===1)return s;}catch(_){}return {v:1,used:[],miss:{},past:[],queue:[],now:null};}
+let mem=load(),timer=null;
+function save(){try{localStorage.setItem(STORE,JSON.stringify(mem));}catch(_){}}
+
+/* ---- making a new text ---- */
+function dictionary(){
+  const own=WORDS[student]||{},all=Object.assign({},...Object.values(WORDS));
+  return {own,all};
+}
+function pick(list,n,weight){
+  const pool=list.slice(),out=[];
+  while(pool.length&&out.length<n){
+    const w=pool.map(weight),total=w.reduce((a,b)=>a+b,0);let r=Math.random()*total,i=0;
+    while(i<pool.length-1&&(r-=w[i])>=0)i++;
+    out.push(pool.splice(i,1)[0]);
+  }
+  return out;
+}
+function makeText(ti){
+  const T=TEXTS[ti],{own,all}=dictionary(),weight=x=>1+2*Math.min(4,mem.miss[x.key]||0);
+  const mine=[],others=[],seen=new Set();
+  T.parts.forEach((p,pi)=>{
+    if(typeof p!=='string')return;
+    for(const m of p.matchAll(/(?<![\w'])[a-z]+(?![\w'])/g)){
+      const w=m[0];if(!all[w])continue;
+      const x={type:'S',key:'S:'+w,word:w,pi,at:m.index,wrong:own[w]||all[w],right:[w],note:''};
+      (own[w]?mine:others).push(x);
+    }
+  });
+  // one mistake per word, at a random place it appears
+  const oneEach=l=>{const g={};l.forEach(x=>(g[x.word]=g[x.word]||[]).push(x));return Object.values(g).map(a=>a[Math.floor(Math.random()*a.length)]);};
+  let spell=pick(oneEach(mine),6,weight);
+  spell.forEach(x=>seen.add(x.word));
+  if(spell.length<6)spell=spell.concat(pick(oneEach(others).filter(x=>!seen.has(x.word)),6-spell.length,weight));
+  const slots=T.parts.map((p,pi)=>typeof p==='string'?null:{type:p[2],key:p[2]+':'+ti+':'+pi,pi,wrong:p[0],right:p[1],note:p[3]}).filter(Boolean);
+  const want=howMany()-spell.length;
+  let rest=pick(slots.filter(x=>SNEAKY.includes(x.type)),Math.ceil(want/2),weight);
+  rest=rest.concat(pick(slots.filter(x=>!rest.includes(x)),want-rest.length,weight));
+  const chosen=spell.concat(rest);
+  let flawed='',model='';const items=[];
+  T.parts.forEach((p,pi)=>{
+    if(typeof p==='string'){
+      let at=0;
+      spell.filter(x=>x.pi===pi).sort((a,b)=>a.at-b.at).forEach(x=>{
+        flawed+=p.slice(at,x.at);model+=p.slice(at,x.at);
+        items.push({...x,from:flawed.length,to:flawed.length+x.wrong.length,mfrom:model.length,mto:model.length+x.word.length});
+        flawed+=x.wrong;model+=x.word;at=x.at+x.word.length;
+      });
+      flawed+=p.slice(at);model+=p.slice(at);
+    }else{
+      const x=rest.find(x=>x.pi===pi),right=p[1][0];
+      if(x)items.push({...x,from:flawed.length,to:flawed.length+x.wrong.length,mfrom:model.length,mto:model.length+right.length});
+      flawed+=x?x.wrong:right;model+=right;
+    }
+  });
+  return {ti,title:T.title,kind:T.kind,flawed,model,items};
+}
+function nextText(){
+  let left=TEXTS.map((_,i)=>i).filter(i=>!mem.used.includes(i));
+  if(!left.length){const last=mem.used[mem.used.length-1];mem.used=[];left=TEXTS.map((_,i)=>i).filter(i=>i!==last);}
+  const i=left[Math.floor(Math.random()*left.length)];mem.used.push(i);return i;
+}
+
+/* ---- marking ---- */
+const tidy=s=>s.replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"');
+function tokens(s){
+  const out=[];for(const m of tidy(s).matchAll(/[\p{L}\p{N}$]+(?:['\-][\p{L}]+|\.\d+)*|[^\s\p{L}\p{N}]/gu))out.push({t:m[0],a:m.index,b:m.index+m[0].length});return out;
+}
+function align(F,U){
+  const n=F.length,m=U.length,d=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=F[i].t===U[j].t?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const map=new Array(n).fill(-1);let i=0,j=0;
+  while(i<n&&j<m){if(F[i].t===U[j].t&&d[i][j]===d[i+1][j+1]+1){map[i]=j;i++;j++;}else if(d[i+1][j]>=d[i][j+1])i++;else j++;}
+  return map;
+}
+const join=l=>l.map(x=>x.t).join(' ');
+const has=(text,bit)=>(' '+text+' ').includes(' '+bit+' ');
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function fixedOK(x,region){
+  const wrong=join(tokens(x.wrong)),rights=x.right.map(r=>join(tokens(r)));
+  if(rights.some(r=>has(region,r)&&!(has(region,wrong)&&!has(r,wrong))))return true;
+  if(x.type==='S')return rights.some(r=>has(region,r[0].toUpperCase()+r.slice(1)))&&!has(region,wrong);
+  if(x.type==='J'){
+    const [l,r]=x.wrong.split(', ').map(s=>join(tokens(s))),cap=r[0].toUpperCase()+r.slice(1);
+    if(['.','!','?'].some(p=>has(region,l+' '+p+' '+cap))||[';',':','–','—','-'].some(p=>has(region,l+' '+p+' '+r)))return true;
+    return new RegExp('(^| )'+rx(l)+' (, )?(and|but|so|because|as|since|while|although|until|then|yet|where|when|which)\\b.*','i').test(region)&&!has(region,wrong);
+  }
+  if(x.type==='M'){
+    const right=tokens(x.right[0]).map(t=>t.t),key=tokens(x.wrong).map(t=>t.t).filter(t=>!right.includes(t));
+    const got=region.split(' ').filter(Boolean);
+    return key.length>0&&key.every(k=>!got.includes(k))&&got.length>=Math.max(1,tokens(x.wrong).length-1);
+  }
+  return false;
+}
+function mark(run,typed){
+  const F=tokens(run.flawed),U=tokens(typed),map=align(F,U);
+  const items=run.items.map(x=>{
+    let s=F.findIndex(t=>t.b>x.from),e=s;while(e+1<F.length&&F[e+1].a<x.to)e++;
+    let l=s-1;while(l>=0&&map[l]<0)l--;let r=e+1;while(r<F.length&&map[r]<0)r++;
+    const ua=l<0?0:map[l]+1,ub=r>=F.length?U.length:map[r],seg=U.slice(ua,ub);
+    // a nearby edit can hide part of the sentence, so look one step wider as well
+    const wide=U.slice(Math.max(0,ua-2),ub+2);
+    const ok=fixedOK(x,join(seg))||(x.type!=='M'&&fixedOK(x,join(wide)));
+    return {...x,s,e,ok,left:seg.length?tidy(typed).slice(seg[0].a,seg[seg.length-1].b):''};
+  });
+  const extra=[];let fa=-1,ua=-1;
+  for(let i=0;i<=F.length;i++){
+    if(i<F.length&&map[i]<0)continue;
+    const ub=i<F.length?map[i]:U.length;
+    if(i-fa>1||ub-ua>1){
+      if(!items.some(x=>x.s<=i&&x.e>=fa)){
+        const A=Math.max(0,fa),B=Math.min(F.length-1,i),C=Math.max(0,ua),D=Math.min(U.length-1,ub);
+        extra.push({was:run.flawed.slice(F[A].a,F[B].b),now:U.length?typed.slice(U[C].a,U[D].b):''});
+      }
+    }
+    fa=i;ua=ub;
+  }
+  return {items,extra,score:items.filter(x=>x.ok).length};
+}
+
+/* ---- screens ---- */
+function show(id){['start','work','result'].forEach(s=>$(s).hidden=s!==id);$('clock').hidden=id!=='work';window.scrollTo(0,0);}
+function pastLine(){
+  $('past').hidden=!mem.past.length;
+  $('past').textContent=mem.past.length?'Your last goes: '+mem.past.slice(-5).map(p=>p.score+'/'+p.out).join(', '):'';
+}
+function begin(){
+  const run=makeText(nextText());
+  mem.now={run,text:run.flawed,start:Date.now()};save();openWork();
+}
+function openWork(){
+  const {run,text}=mem.now;$('kind').textContent=run.kind;$('title').textContent=run.title;$('editor').value=text;
+  show('work');fit();clearInterval(timer);timer=setInterval(tick,250);tick();
+}
+function fit(){const e=$('editor');e.style.height='auto';e.style.height=e.scrollHeight+4+'px';}
+function tick(){
+  if(!mem.now)return;const left=mem.now.start+LIMIT-Date.now();
+  $('clock').textContent=mmss(left);$('clock').classList.toggle('low',left<=60000);if(left<=0)finish();
+}
+function finish(){
+  if(!mem.now)return;clearInterval(timer);
+  const {run,start}=mem.now,typed=mem.now.text,res=mark(run,typed),used=Math.round(Math.min(LIMIT,Date.now()-start)/1000);
+  res.items.forEach(x=>{const k=x.key,v=mem.miss[k]||0;if(x.ok){if(v>1)mem.miss[k]=v-1;else delete mem.miss[k];}else mem.miss[k]=Math.min(4,v+1);});
+  mem.past.push({score:res.score,out:res.items.length,at:Date.now()});mem.past=mem.past.slice(-30);mem.now=null;
+  const perSkillJson={};res.items.forEach(x=>{const n='Proofreading: '+TYPES[x.type].toLowerCase();perSkillJson[n]=perSkillJson[n]||{c:0,t:0};perSkillJson[n].t++;if(x.ok)perSkillJson[n].c++;});
+  if(student)mem.queue.push({nameKey:student,paperId:PAPER,score:res.score,outOf:res.items.length,timeUsedSec:used,perSkillJson,
+    answersJson:{passage:run.title,changedButFine:res.extra.map(x=>x.was+' > '+x.now),typed},
+    wrongJson:res.items.filter(x=>!x.ok).map((x,i)=>({q:i+1,skill:TYPES[x.type],picked:x.left||'(deleted)',correct:x.right[0]}))});
+  save();showResult(run,res);send();
+}
+function showResult(run,res){
+  $('rkind').textContent=run.kind+': '+run.title;
+  $('score').innerHTML=res.score+'<small> / '+res.items.length+' found</small>';
+  const missed=res.items.filter(x=>!x.ok),fixed=res.items.filter(x=>x.ok);
+  $('missed').innerHTML='<h2>'+(missed.length?'You missed':'You got all of them')+'</h2>'+missed.map(x=>
+    '<div class="item"><p><span class="was">'+esc(x.left||x.wrong)+'</span> should be <span class="now">'+esc(x.right[0])+'</span></p><p class="tag">'+TYPES[x.type]+'</p>'+(x.note?'<p class="muted">'+esc(x.note)+'</p>':'')+'</div>').join('');
+  $('extra').innerHTML=res.extra.length?'<h2>You also changed</h2><p class="muted">These were already fine. They don\'t count against you, but check you didn\'t make them worse.</p>'+res.extra.slice(0,12).map(x=>'<div class="item"><p><span class="same">'+esc(x.was)+'</span> to <span class="same">'+esc(x.now)+'</span></p></div>').join(''):'';
+  $('fixed').innerHTML=fixed.map(x=>'<div class="item"><p><span class="was">'+esc(x.wrong)+'</span> to <span class="now">'+esc(x.left)+'</span></p><p class="tag">'+TYPES[x.type]+'</p></div>').join('')||'<p class="muted" style="margin-top:8px">None this time.</p>';
+  let out='',at=0;res.items.slice().sort((a,b)=>a.mfrom-b.mfrom).forEach(x=>{out+=esc(run.model.slice(at,x.mfrom))+'<span class="'+(x.ok?'now':'was')+'">'+esc(run.model.slice(x.mfrom,x.mto))+'</span>';at=x.mto;});
+  $('full').innerHTML=out+esc(run.model.slice(at));
+  show('result');
+}
+let sending=false;
+async function send(){
+  if(!mem.queue.length){$('sent').textContent=student?'':'Not saved, because this was not opened from your dashboard.';return;}
+  if(sending)return;sending=true;$('sent').textContent='Saving your score…';
+  try{
+    while(mem.queue.length){
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);let d;
+      try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},redirect:'follow',signal:c.signal,body:JSON.stringify({action:'submitReading',payload:mem.queue[0]})});d=await r.json();}finally{clearTimeout(t);}
+      if(!d.success)throw new Error(d.error);
+      mem.queue.shift();save();
+    }
+    $('sent').textContent='Score saved.';
+  }catch(_){$('sent').textContent="Your score didn't save. It will try again next time you open this page.";}
+  sending=false;
+}
+$('go').onclick=$('again').onclick=begin;$('finish').onclick=finish;
+$('editor').addEventListener('input',()=>{if(!mem.now)return;mem.now.text=$('editor').value;save();fit();});
+window.addEventListener('resize',()=>{if(!$('work').hidden)fit();});
+if(student){$('home').href='index.html?student='+encodeURIComponent(student);$('back').href=$('home').href+'&done=reading';}
+pastLine();
+if(mem.now){if(Date.now()-mem.now.start>=LIMIT)finish();else openWork();}else if(mem.queue.length)send();
+</script>
+</body>
+</html>

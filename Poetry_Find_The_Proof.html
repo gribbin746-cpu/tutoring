@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poems: find the proof · Noof</title>
+<style>
+:root{color-scheme:light;--navy:#102e4b;--navy-ink:#10283f;--blue:#214d76;--bg:#f4f6f8;--ink:#182938;--muted:#536476;--border:#d6e0e8;--line:#e7edf2;--soft:#edf3f8;--gold:#ac863a;--ok:#226543;--err:#9c312d;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--read:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+h1,h2,h3,p{margin:0}h1,h2{color:var(--navy-ink);font-family:var(--read);line-height:1.2}
+h1{font-size:clamp(1.6rem,4vw,2.1rem)}h2{font-size:1.4rem}
+button,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #926914;outline-offset:2px}
+a{color:var(--blue);text-underline-offset:3px}.muted{color:var(--muted);font-size:.9rem}
+.top{background:var(--navy);color:#fff;border-bottom:2px solid var(--gold)}
+.top div{max-width:1240px;margin:auto;min-height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+.top a{color:#fff;font:600 1.2rem var(--read);text-decoration:none}
+main{max-width:1240px;margin:auto;padding:22px 16px 60px}
+.intro p+p{margin-top:6px}.intro p{margin-top:10px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;border-bottom:1px solid var(--border);margin:18px 0 16px}
+nav button,.swap button{min-height:44px;padding:8px 4px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:650}
+nav button[aria-current]{border-color:var(--gold);color:var(--navy)}
+.swap{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+.poems{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px}
+.poem+.poem{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.by{color:var(--muted);font-size:.88rem;margin:3px 0 14px}
+.text{white-space:pre-wrap;font:18px/1.7 var(--read);overflow-wrap:anywhere}
+.words{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.q{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;margin:0 0 14px}
+.q legend{float:left;width:100%;padding:0;font-weight:650;color:var(--navy-ink)}.q legend span{color:var(--muted);margin-right:8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.opt{display:flex;gap:10px;padding:8px 6px;border-radius:7px;cursor:pointer;clear:both}.opt:hover{background:var(--soft)}.opt input{width:18px;height:18px;margin:4px 0 0;flex:none;accent-color:var(--navy)}
+.ql{display:block;margin-top:12px;font-size:.88rem;font-weight:650;color:var(--navy-ink)}
+.q textarea{display:block;width:100%;min-height:52px;margin-top:5px;padding:9px 11px;border:1px solid #b9c7d3;border-radius:7px;background:#fff;color:var(--ink);font:16px/1.5 var(--read);resize:vertical}
+.q textarea.bad{border-color:var(--err)}.note{color:var(--err);font-size:.86rem;min-height:0;margin-top:4px}
+.btn{min-height:44px;padding:9px 18px;border:1px solid var(--navy);border-radius:7px;background:var(--navy);color:#fff;font-weight:650}
+.btn.ghost{background:#fff;color:var(--navy-ink);border-color:var(--border);text-decoration:none;display:inline-flex;align-items:center}.btn:disabled{opacity:.6;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px}
+@media(max-width:860px){
+ .swap{display:flex;gap:18px;position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--border);margin-bottom:14px}
+ .swap button{flex:1}.swap button[aria-pressed=true]{border-color:var(--gold);color:var(--navy)}
+ .cols{display:block}.poems{position:static;max-height:none}.cols[data-show=poems] .qs,.cols[data-show=qs] .poems{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div><a id="home" href="index.html">Noof</a></div></header>
+<main>
+<section id="done" class="card" hidden><h1>Sent</h1><p style="margin-top:10px">Hanoof will mark it and go through it with you.</p><div class="row"><a class="btn ghost" id="back" href="index.html">Back to dashboard</a></div></section>
+<div id="work">
+  <div class="intro"><h1>Poems: find the proof</h1>
+  <p>No quote, no answer. Pick your answer, then copy the line that proves it and paste it underneath.</p>
+  <p>You can't use words that are already in the question. Keep it under 20 words. There's no timer.</p></div>
+  <nav id="nav" aria-label="Poems"></nav>
+  <div class="swap" id="swap"><button type="button" data-show="poems" aria-pressed="true">Poems</button><button type="button" data-show="qs" aria-pressed="false">Questions</button></div>
+  <div class="cols" id="cols" data-show="poems"><div class="poems" id="poems" tabindex="0" aria-label="Poems"></div>
+  <div class="qs"><div id="qs"></div>
+    <div class="row"><button class="btn ghost" id="next" type="button">Next poems</button><button class="btn" id="send" type="button">Send to Hanoof</button></div>
+    <p class="muted" id="status" role="status" style="margin-top:12px"></p></div></div>
+</div>
+</main>
+<script>
+'use strict';
+const API='https://script.google.com/macros/s/AKfycbyY7uCEPmhqsTrgaKwMR0M-i0X1nsDmov-HoxdnAlGEzDJMjZdhbgsOEjDwDaBETym_9g/exec';
+const TASK='writing-poetry-proof-20261215',TITLE='Poems: find the proof';
+const POEMS={"piano": {"title": "Piano", "by": "D. H. Lawrence", "src": "New Poems, 1918", "url": "https://www.gutenberg.org/ebooks/22726", "text": "Softly, in the dusk, a woman is singing to me;\nTaking me back down the vista of years, till I see\nA child sitting under the piano, in the boom of the tingling strings\nAnd pressing the small, poised feet of a mother who smiles as she sings.\n\nIn spite of myself, the insidious mastery of song\nBetrays me back, till the heart of me weeps to belong\nTo the old Sunday evenings at home, with winter outside\nAnd hymns in the cosy parlour, the tinkling piano our guide.\n\nSo now it is vain for the singer to burst into clamour\nWith the great black piano appassionato. The glamour\nOf childish days is upon me, my manhood is cast\nDown in the flood of remembrance, I weep like a child for the past.", "words": "vista: a long view. insidious: getting its way slowly, without being noticed. clamour: loud noise. appassionato: played with strong feeling. glamour: a magical kind of charm."}, "mill": {"title": "The Mill-Pond", "by": "Edward Thomas", "src": "Poems, 1917", "url": "https://www.gutenberg.org/ebooks/22423", "text": "The sun blazed while the thunder yet\nAdded a boom:\nA wagtail flickered bright over\nThe mill-pond's gloom:\n\nLess than the cooing in the alder\nIsles of the pool\nSounded the thunder through that plunge\nOf waters cool.\n\nScared starlings on the aspen tip\nPast the black mill\nOutchattered the stream and the next roar\nFar on the hill.\n\nAs my feet dangling teased the foam\nThat slid below\nA girl came out. \"Take care!\" she said—\nAges ago.\n\nShe startled me, standing quite close\nDressed all in white:\nAges ago I was angry till\nShe passed from sight.\n\nThen the storm burst, and as I crouched\nTo shelter, how\nBeautiful and kind, too, she seemed,\nAs she does now!", "words": "wagtail and starling: small birds. alder isles: little islands covered in alder trees. aspen: a kind of tree."}, "woods": {"title": "The Way Through the Woods", "by": "Rudyard Kipling", "src": "Rewards and Fairies, 1910", "url": "https://www.gutenberg.org/ebooks/556", "text": "They shut the road through the woods\nSeventy years ago.\nWeather and rain have undone it again,\nAnd now you would never know\nThere was once a road through the woods\nBefore they planted the trees.\nIt is underneath the coppice and heath,\nAnd the thin anemones.\nOnly the keeper sees\nThat, where the ring-dove broods,\nAnd the badgers roll at ease,\nThere was once a road through the woods.\n\nYet, if you enter the woods\nOf a summer evening late,\nWhen the night-air cools on the trout-ringed pools\nWhere the otter whistles his mate\n(They fear not men in the woods\nBecause they see so few),\nYou will hear the beat of a horse's feet\nAnd the swish of a skirt in the dew,\nSteadily cantering through\nThe misty solitudes,\nAs though they perfectly knew\nThe old lost road through the woods...\nBut there is no road through the woods!", "words": "coppice: small trees that are cut back so they grow again. heath: low, tough bushes. anemones: small woodland flowers. keeper: a person who looks after the woods and animals. solitudes: lonely places."}, "path": {"title": "The Path", "by": "Edward Thomas", "src": "Poems, 1917", "url": "https://www.gutenberg.org/ebooks/22423", "text": "Running along a bank, a parapet\nThat saves from the precipitous wood below\nThe level road, there is a path. It serves\nChildren for looking down the long smooth steep,\nBetween the legs of beech and yew, to where\nA fallen tree checks the sight: while men and women\nContent themselves with the road and what they see\nOver the bank, and what the children tell.\nThe path, winding like silver, trickles on,\nBordered and even invaded by thinnest moss\nThat tries to cover roots and crumbling chalk\nWith gold, olive, and emerald, but in vain.\nThe children wear it. They have flattened the bank\nOn top, and silvered it between the moss\nWith the current of their feet, year after year.\nBut the road is houseless, and leads not to school.\nTo see a child is rare there, and the eye\nHas but the road, the wood that overhangs\nAnd underyawns it, and the path that looks\nAs if it led on to some legendary\nOr fancied place where men have wished to go\nAnd stay; till, sudden, it ends where the wood ends.", "words": "parapet: a low wall along an edge. precipitous: very steep. checks: stops. underyawns: opens out underneath."}, "snake": {"title": "The Snake", "by": "Emily Dickinson", "src": "Poems: Second Series, 1891", "url": "https://www.gutenberg.org/ebooks/12242", "text": "A narrow fellow in the grass\nOccasionally rides;\nYou may have met him — did you not,\nHis notice sudden is.\n\nThe grass divides as with a comb,\nA spotted shaft is seen;\nAnd then it closes at your feet\nAnd opens further on.\n\nHe likes a boggy acre,\nA floor too cool for corn.\nYet when a child, and barefoot,\nI more than once, at morn,\n\nHave passed, I thought, a whip-lash\nUnbraiding in the sun —\nWhen, stooping to secure it,\nIt wrinkled, and was gone.\n\nSeveral of nature's people\nI know, and they know me;\nI feel for them a transport\nOf cordiality;\n\nBut never met this fellow,\nAttended or alone,\nWithout a tighter breathing,\nAnd zero at the bone.", "words": "boggy: wet and soft underfoot. whip-lash: the long cord on a whip. transport: a rush of strong feeling. cordiality: friendliness."}, "garden": {"title": "In the Garden", "by": "Emily Dickinson", "src": "Poems: Second Series, 1891", "url": "https://www.gutenberg.org/ebooks/12242", "text": "A bird came down the walk:\nHe did not know I saw;\nHe bit an angle-worm in halves\nAnd ate the fellow, raw.\n\nAnd then he drank a dew\nFrom a convenient grass,\nAnd then hopped sidewise to the wall\nTo let a beetle pass.\n\nHe glanced with rapid eyes\nThat hurried all abroad —\nThey looked like frightened beads, I thought;\nHe stirred his velvet head\n\nLike one in danger; cautious,\nI offered him a crumb,\nAnd he unrolled his feathers\nAnd rowed him softer home\n\nThan oars divide the ocean,\nToo silver for a seam,\nOr butterflies, off banks of noon,\nLeap, plashless, as they swim.", "words": "angle-worm: an earthworm. abroad: in every direction. plashless: without a splash."}};
+const SECTIONS=[{"name": "Looking back", "poems": ["piano", "mill"]}, {"name": "Two ways through a wood", "poems": ["woods", "path"]}, {"name": "Two animals", "poems": ["snake", "garden"]}];
+const QUESTIONS=[{"p": ["piano"], "q": "\"Betrays me back\". Why is \"betrays\" a stronger word here than \"takes\"?", "o": ["It shows his memories of home are not true.", "It shows he was tricked when he was a child.", "It shows the singer has told him a lie.", "It shows he is pulled back against his will."]}, {"p": ["piano"], "q": "Look at where the child is sitting. What does it tell us about how he knew the music?", "o": ["He was kept away from it because he was small.", "He felt it all around him as well as heard it.", "He was being taught to play it by his mother.", "He liked his mother but did not enjoy the noise."]}, {"p": ["piano"], "q": "In the last stanza, what has become useless, and why?", "o": ["His own memory, because the music is too loud for him to think.", "Her loud playing, because his mind is already in the past.", "His own crying, because it will not bring his mother back.", "Her loud playing, because he has never liked the piano."]}, {"p": ["piano"], "q": "\"My manhood is cast / Down in the flood of remembrance\". What is happening to him?", "o": ["He gives in to sadness the way that a child would.", "He is ashamed of himself and stops before he cries.", "He is afraid because he has forgotten so much.", "He feels properly grown up for the first time."]}, {"p": ["mill"], "q": "In the first three stanzas, how loud does the thunder seem to the speaker?", "o": ["Louder than anything else he can hear that day.", "So quiet that he is not sure he has heard it.", "Quieter than the birds and the water near him.", "Loud enough to frighten him away from the pond."]}, {"p": ["mill"], "q": "What do we learn about the girl's warning by the end of the poem?", "o": ["She only gave it because she wanted to scare him.", "She was in more danger from the storm than he was.", "She gave it too late for him to do anything.", "She had a good reason to give it after all."]}, {"p": ["mill"], "q": "When did his feelings about the girl change?", "o": ["Years later, when he thought about that day again.", "Soon after she left, while he was sheltering.", "As soon as he noticed what she was wearing.", "Only when he met her for a second time."]}, {"p": ["mill"], "q": "The poem says \"Ages ago\" twice. What does this add?", "o": ["It shows he has been back to the pond many times.", "It shows the storm seemed to last for a long time.", "It shows he no longer remembers the day very well.", "It shows a short meeting has stayed with him."]}, {"p": ["piano", "mill"], "q": "Which of these is true of both speakers?", "o": ["They were alone in the place that they remember.", "They still feel strongly about somebody from the past.", "They wish they had behaved better when they were younger.", "They are taken back to the past by something they hear."]}, {"p": ["piano", "mill"], "q": "Which difference between the two poems can you prove?", "o": ["One speaker tries to resist his memory and the other does not.", "One speaker is back in the place he remembers and the other is not.", "One speaker remembers his mother and the other his sister.", "One memory is completely happy and the other is frightening."]}, {"p": ["woods"], "q": "Why is there no sign of the road any more?", "o": ["The keeper closed it to protect the animals.", "Nature ruined it and then people closed it.", "People closed it and then nature covered it.", "People hid it because they wanted it kept secret."]}, {"p": ["woods"], "q": "Why might the keeper notice what other people miss?", "o": ["He knows the woods well, even where animals rest.", "He has heard the horse when he is out at night.", "He has been told that he must keep it a secret.", "He was working there on the day the road was closed."]}, {"p": ["woods"], "q": "How does the speaker describe the riders?", "o": ["We are told what they look like but not where they are going.", "We are told what they sound like but not what they look like.", "We hear them asking for the way out of the woods.", "We see them for a moment before they ride away."]}, {"p": ["woods"], "q": "What do the two lines in brackets quietly tell us about the woods?", "o": ["Hunters used to go there at night.", "The animals there could be dangerous.", "Hardly anybody ever goes there.", "Otters are very hard to find there."]}, {"p": ["woods"], "q": "What do the words \"As though\" do in the second stanza?", "o": ["They leave us unsure what we are really hearing.", "They show that the riders have lost their way.", "They tell us the speaker has ridden there before.", "They prove that the riders must be ghosts."]}, {"p": ["woods"], "q": "Why does the poem end on its last line and not on the sound of the horse?", "o": ["It warns people not to visit the woods at night.", "It corrects a mistake made in the first stanza.", "It sets a plain fact against what we just heard.", "It shows that the riders found another way out."]}, {"p": ["path"], "q": "How are the adults different from the children?", "o": ["They are worried that the children will fall.", "They are too busy to notice that there is a path.", "They are sure that the path leads somewhere.", "They are happy to hear about it second hand."]}, {"p": ["path"], "q": "\"The children wear it.\" What does \"wear\" mean here?", "o": ["They keep the path clear by always walking on it.", "They have damaged it so nobody else can use it.", "They treat the path as if it belongs to them.", "They are slowly tired out by the steep path."]}, {"p": ["path"], "q": "What does the moss try to do, and fail?", "o": ["Make the wood look brighter than it is.", "Hold the steep bank so it does not fall.", "Grow in a place the children cannot reach.", "Cover the path so that it disappears."]}, {"p": ["path"], "q": "How does the ending treat what the path seemed to promise?", "o": ["It makes us laugh, because the children made it up.", "It keeps the promise, because the place is real.", "It keeps us guessing, because the path goes on.", "It lets us down, because the path simply stops."]}, {"p": ["woods", "path"], "q": "What do the two poems show about a way through a wood?", "o": ["It always leads to a place that people have forgotten.", "It lasts if people keep using it and fades if they stop.", "It lasts if nature is left alone and fades if people come.", "It is safer for adults to use than it is for children."]}, {"p": ["snake"], "q": "\"The grass divides as with a comb\". What does this help us to see?", "o": ["How easily the snake could hurt somebody nearby.", "How long it has been since anybody walked there.", "Where the snake is going, from the way the grass moves.", "How neatly someone has been looking after the grass."]}, {"p": ["snake"], "q": "As a child, the speaker bent down \"to secure it\". What does that show?", "o": ["The child was afraid that it would hurt somebody.", "The child knew what it was and wanted to catch it.", "The child thought it was an object to pick up.", "The child had dropped it there on another morning."]}, {"p": ["snake"], "q": "Why does the speaker talk about \"nature's people\" just before the end?", "o": ["It shows the fear at the end is unusual for this speaker.", "It shows the speaker stopped being scared after growing up.", "It shows animals are kinder to the speaker than people are.", "It shows the speaker is nervous around most animals."]}, {"p": ["snake"], "q": "What is \"zero at the bone\" closest to?", "o": ["A cold morning out in the wet grass.", "A sudden chill of fear deep inside.", "A feeling of not caring at all.", "A pain from being bitten by the snake."]}, {"p": ["snake"], "q": "What is surprising about the way the snake is introduced in the first stanza?", "o": ["It sounds bored, although the snake is very rare.", "It sounds angry, although the snake did no harm.", "It sounds proud, although the speaker never caught it.", "It sounds polite, although the speaker is afraid of it."]}, {"p": ["garden"], "q": "Why does it matter that the bird does not know it is being watched?", "o": ["We see it behave the way it does when nobody is there.", "We see that it is already used to being fed by people.", "We see that it is hiding its food from the speaker.", "We see that the speaker is planning to catch it."]}, {"p": ["garden"], "q": "What makes the bird leave?", "o": ["A beetle that gets in the way of it.", "A kind act that comes too close.", "A crumb that it does not like to eat.", "A noise from beside the garden wall."]}, {"p": ["garden"], "q": "The last stanza compares flying to rowing and to butterflies swimming. What do the comparisons share?", "o": ["Bright colours shining on top of the water.", "Fast movement to get away from danger.", "Hard work that takes a lot of strength.", "Smooth movement that leaves no mark behind."]}, {"p": ["snake", "garden"], "q": "Which of these happens in both poems?", "o": ["The animal has no idea that somebody is there.", "The speaker mistakes the animal for something else.", "The animal goes when the speaker reaches towards it.", "The speaker feels afraid of the animal."]}];
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
+let student=(params.get('student')||'').trim().toLowerCase();
+const STORE='noof_poems_v1_'+(student||'guest')+'_'+TASK;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mem={v:1,a:{},k:{},sec:0,sent:false,ms:0},sending=false;
+try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.v===1)mem={...mem,...s};}catch(_){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(mem));return true;}catch(_){return false;}};
+const plain=s=>' '+(String(s).toLowerCase().replace(/[’‘]/g,"'").match(/[a-z0-9]+(?:'[a-z]+)?/g)||[]).join(' ')+' ';
+const count=s=>plain(s).trim().split(' ').filter(Boolean).length;
+const secOf=i=>SECTIONS.findIndex(s=>s.poems.includes(QUESTIONS[i].p[0]));
+const qid=(i,p)=>i+':'+p;
+
+function problem(i,p){
+  const t=(mem.k[qid(i,p)]||'').trim();if(!t)return 'empty';
+  const two=QUESTIONS[i].p.length>1,name=two?POEMS[p].title:'the poem',bits=t.split(/\s*(?:\.\.\.|…|\[\.\.\.\])\s*/).filter(b=>plain(b).trim());
+  if(!bits.length||!bits.every(b=>plain(POEMS[p].text).includes(plain(b))))return "That isn't in "+name+'. Copy it straight from the poem.';
+  if(count(t)<2)return 'One word is not enough. Give the phrase around it.';
+  if(count(t)>=20)return 'Too long. Cut it down to the part that proves your answer.';
+  const inQ=plain(QUESTIONS[i].q).split(' '),small=['and','the','a','of','in','to','at','on','is','it'];
+  if(plain(t).split(' ').every(w=>inQ.includes(w)||small.includes(w)))return 'Those words are already in the question. Find something else that proves it.';
+  return '';
+}
+const ready=i=>mem.a[i]!=null&&QUESTIONS[i].p.every(p=>!problem(i,p));
+
+function draw(){
+  $('nav').innerHTML=SECTIONS.map((s,k)=>'<button type="button" data-sec="'+k+'"'+(k===mem.sec?' aria-current="true"':'')+'>'+esc(s.name)+'</button>').join('');
+  $('poems').innerHTML=SECTIONS[mem.sec].poems.map(k=>{const p=POEMS[k];return '<article class="poem"><h2>'+esc(p.title)+'</h2><p class="by">'+esc(p.by)+'. <a href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.src)+'</a></p><div class="text">'+esc(p.text)+'</div><p class="words">'+esc(p.words)+'</p></article>';}).join('');
+  $('poems').scrollTop=0;
+  $('qs').innerHTML=QUESTIONS.map((q,i)=>secOf(i)!==mem.sec?'':'<div class="q" id="q'+i+'"><fieldset><legend><span>'+(i+1)+'</span>'+(q.p.length>1?'Both poems. ':POEMS[q.p[0]].title+'. ')+esc(q.q)+'</legend>'+
+    q.o.map((o,j)=>'<label class="opt"><input type="radio" name="a'+i+'" value="'+j+'"'+(mem.a[i]===j?' checked':'')+'><span>'+'ABCD'[j]+'. '+esc(o)+'</span></label>').join('')+'</fieldset>'+
+    q.p.map(p=>'<label class="ql" for="k'+i+p+'">'+(q.p.length>1?'Quote from '+esc(POEMS[p].title):'Quote')+'</label><textarea id="k'+i+p+'" data-i="'+i+'" data-p="'+p+'" rows="2" spellcheck="false" autocomplete="off">'+esc(mem.k[qid(i,p)]||'')+'</textarea><p class="note" id="n'+i+p+'" role="status"></p>').join('')+'</div>').join('');
+  $('next').hidden=mem.sec===SECTIONS.length-1;
+  $('qs').querySelectorAll('textarea').forEach(check);progress();
+}
+function check(t){const e=problem(+t.dataset.i,t.dataset.p),bad=e&&e!=='empty';$('n'+t.dataset.i+t.dataset.p).textContent=bad?e:'';t.classList.toggle('bad',!!bad);}
+function progress(m){const n=QUESTIONS.filter((_,i)=>ready(i)).length;$('status').textContent=m||n+' of '+QUESTIONS.length+' done. Your work saves on this device.';}
+function go(k,top=true){mem.sec=k;save();draw();if(top)window.scrollTo(0,0);pane('poems');}
+function pane(s){$('cols').dataset.show=s;$('swap').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===s));}
+const spot={poems:0,qs:0};
+$('swap').onclick=e=>{const b=e.target.closest('button');if(!b)return;const now=$('cols').dataset.show;if(now===b.dataset.show)return;spot[now]=window.scrollY;pane(b.dataset.show);window.scrollTo(0,spot[b.dataset.show]||$('swap').offsetTop);};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){spot.poems=spot.qs=0;go(+b.dataset.sec);}};
+$('next').onclick=()=>{spot.poems=spot.qs=0;go(mem.sec+1);};
+$('qs').addEventListener('change',e=>{if(e.target.type==='radio'){mem.a[+e.target.name.slice(1)]=+e.target.value;save();progress();}});
+$('qs').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;mem.k[qid(t.dataset.i,t.dataset.p)]=t.value;save();if(t.classList.contains('bad'))check(t);progress();});
+$('qs').addEventListener('focusout',e=>{if(e.target.tagName==='TEXTAREA')check(e.target);});
+$('qs').addEventListener('paste',e=>{if(e.target.tagName==='TEXTAREA')setTimeout(()=>check(e.target),0);});
+
+async function call(action,payload){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},redirect:'follow',signal:c.signal,body:JSON.stringify({action,payload})});const d=await r.json();if(!d.success)throw new Error(d.error||'failed');return d.data;}finally{clearTimeout(t);}
+}
+async function alreadySent(){const d=await call('login',{name:student});if(d.profile)student=String(d.profile.nameKey);return (d.assignments||[]).some(t=>String(t.sourceId)===TASK&&String(t.status).toLowerCase()==='submitted');}
+function report(){
+  const out=[TITLE,'Answers: '+QUESTIONS.map((_,i)=>(i+1)+'ABCD'[mem.a[i]]).join(' '),''];
+  QUESTIONS.forEach((q,i)=>{out.push((i+1)+'. '+(q.p.length>1?'Both poems':POEMS[q.p[0]].title)+'. '+q.q,'Answer: '+'ABCD'[mem.a[i]]+'. '+q.o[mem.a[i]]);q.p.forEach(p=>out.push((q.p.length>1?'Quote from '+POEMS[p].title:'Quote')+': '+mem.k[qid(i,p)].trim().replace(/\s*\n\s*/g,' / ')));out.push('');});
+  return out.join('\n');
+}
+function finished(){mem.sent=true;save();$('work').hidden=true;$('done').hidden=false;window.scrollTo(0,0);}
+$('send').onclick=async()=>{
+  if(sending)return;
+  const left=QUESTIONS.map((_,i)=>i).filter(i=>!ready(i));
+  if(left.length){if(secOf(left[0])!==mem.sec)go(secOf(left[0]),false);pane('qs');$('q'+left[0]).scrollIntoView({block:'center'});progress('Still to finish: '+left.map(i=>i+1).join(', ')+'.');return;}
+  if(!student){progress('Open this from your dashboard so it can be sent.');return;}
+  sending=true;$('send').disabled=true;progress('Sending…');
+  try{
+    if(await alreadySent()){finished();return;}
+    const text=report();
+    await call('submitWriting',{nameKey:student,promptId:TASK,promptTitle:TITLE,wordCount:Object.values(mem.k).reduce((n,s)=>n+count(s),0),timeUsedSec:Math.round(mem.ms/1000),responseText:text});finished();
+  }catch(_){
+    let ok=false;try{ok=await alreadySent();}catch(_){}
+    if(ok)finished();else progress("It didn't send. Your answers are still here, so try again in a minute.");
+  }finally{sending=false;$('send').disabled=false;}
+};
+setInterval(()=>{if(!document.hidden&&!mem.sent){mem.ms+=5000;save();}},5000);
+if(student){$('home').href='index.html?student='+encodeURIComponent(student);$('back').href=$('home').href+'&done=writing';}
+draw();if(mem.sent)finished();else if(student)alreadySent().then(s=>{if(s)finished();}).catch(()=>{});
+</script>
+</body>
+</html>

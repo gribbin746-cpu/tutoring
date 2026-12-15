@@ -698,9 +698,11 @@ const WRITING_CRITERIA = {
   ]
 };
 /* Short writing exercises use the existing writing submission and feedback backend. */
-const WRITING_DRILLS = {"writing-proofreading-mithran-20261029": {"url": "Mithran_Writing_Practice.html?exercise=proofreading", "label": "Proofreading", "minutes": 5}, "writing-peel-mithran-20261029": {"url": "Mithran_Writing_Practice.html?exercise=peel", "label": "PEEL practice", "minutes": 20}};
+const WRITING_DRILLS = {"writing-proofreading-mithran-20261029": {"url": "Mithran_Writing_Practice.html?exercise=proofreading", "label": "Proofreading", "minutes": 5}, "writing-peel-mithran-20261029": {"url": "Mithran_Writing_Practice.html?exercise=peel", "label": "PEEL practice", "minutes": 20}, "writing-poetry-proof-20261215": {"url": "Poetry_Find_The_Proof.html", "label": "Poetry"}, "proofreading-5min": {"url": "Proofreading_5_Minutes.html", "label": "Proofreading", "repeat": true}};
 const PROOFREADING_DRILL_ID = "writing-proofreading-mithran-20261029";
 const PEEL_DRILL_ID = "writing-peel-mithran-20261029";
+const POETRY_DRILL_ID = "writing-poetry-proof-20261215";
+const POETRY_CRITERIA = {"Poetry":[{key:"poetry_answers",label:"Right answers",max:30},{key:"poetry_quotes",label:"Quotes that prove the answer",max:30}]};
 const PROOFREADING_CRITERIA = {"Proofreading": [{"key": "proof_splices", "label": "Comma splices", "max": 3}, {"key": "proof_commas", "label": "Commas after opening clauses", "max": 4}, {"key": "proof_spelling", "label": "Spelling", "max": 6}, {"key": "proof_grammar", "label": "Grammar and agreement", "max": 4}, {"key": "proof_apostrophes", "label": "Apostrophes", "max": 3}, {"key": "proof_other", "label": "Question mark and direct address", "max": 2}]};
 const PEEL_CRITERIA = {"Paragraph 1: Sports equipment at lunch": [{"key": "peel_1_point", "label": "Clear, focused point", "max": 2}, {"key": "peel_1_explain", "label": "Explains how or why", "max": 3}, {"key": "peel_1_example", "label": "Specific, relevant example", "max": 3}, {"key": "peel_1_link", "label": "Links to the position", "max": 1}, {"key": "peel_1_control", "label": "Sentence control and accuracy", "max": 1}], "Paragraph 2: Weekend homework": [{"key": "peel_2_point", "label": "Clear, focused point", "max": 2}, {"key": "peel_2_explain", "label": "Explains how or why", "max": 3}, {"key": "peel_2_example", "label": "Specific, relevant example", "max": 3}, {"key": "peel_2_link", "label": "Links to the position", "max": 1}, {"key": "peel_2_control", "label": "Sentence control and accuracy", "max": 1}], "Paragraph 3: An evening at the library": [{"key": "peel_3_point", "label": "Clear, focused point", "max": 2}, {"key": "peel_3_explain", "label": "Explains how or why", "max": 3}, {"key": "peel_3_example", "label": "Specific, relevant example", "max": 3}, {"key": "peel_3_link", "label": "Links to the position", "max": 1}, {"key": "peel_3_control", "label": "Sentence control and accuracy", "max": 1}], "Paragraph 4: Choosing seats": [{"key": "peel_4_point", "label": "Clear, focused point", "max": 2}, {"key": "peel_4_explain", "label": "Explains how or why", "max": 3}, {"key": "peel_4_example", "label": "Specific, relevant example", "max": 3}, {"key": "peel_4_link", "label": "Links to the position", "max": 1}, {"key": "peel_4_control", "label": "Sentence control and accuracy", "max": 1}]};
 const PROOFREADING_KEY = [["Missing commas", "river a dark", "river, a dark", "Put a comma after the opening dependent clause."], ["Apostrophes", "Moles eye", "Mole’s eye", "The eye belongs to Mole."], ["Comma splices", "make, something", "make. Something", "Separate the two complete clauses with a full stop, semicolon or suitable conjunction. A comma alone cannot join them."], ["Grammar", "The two animals was", "The two animals were", "The plural subject animals takes were."], ["Spelling", "cautiosly", "cautiously", "Keep the -tious- spelling."], ["Other punctuation", "come over.", "come over?", "A direct question needs a question mark inside the quotation marks."], ["Spelling", "unfastend", "unfastened", "The past tense is unfastened."], ["Spelling", "steped", "stepped", "Double the final p before -ed."], ["Comma splices", "outside, it", "outside. It", "Both clauses can stand alone. A semicolon or a suitable conjunction is also valid."], ["Grammar", "The boat were", "The boat was", "The singular subject boat takes was."], ["Apostrophes", "two animal’s / two animal's", "two animals", "A plural does not take an apostrophe here."], ["Missing commas", "bank he", "bank, he", "Close the opening When clause with a comma."], ["Missing commas", "down he", "down, he", "Close the opening As clause with a comma."], ["Spelling", "wonderfull", "wonderful", "Wonderful ends in one l."], ["Apostrophes", "Ive", "I’ve", "The apostrophe stands for the missing ha in I have."], ["Spelling", "fasinating", "fascinating", "Fascinating contains sc."], ["Missing commas", "nervous he", "nervous, he", "Close the opening Although clause with a comma."], ["Grammar", "hisself", "himself", "Use the reflexive pronoun himself."], ["Other punctuation", "Look ahead Rat", "Look ahead, Rat", "Set off the name of the person being addressed."], ["Spelling", "sudenly", "suddenly", "Suddenly contains dd."], ["Comma splices", "late, the boat", "late. The boat", "Separate the two complete clauses. Accept a semicolon or a suitable conjunction."], ["Grammar", "His feet was", "His feet were", "The plural subject feet takes were."]];
@@ -716,15 +718,15 @@ function drillMarkingNotes(promptId){
 
 function criteriaFlat(schema=WRITING_CRITERIA){return Object.values(schema).flat();}
 function criteriaMaxTotal(schema=WRITING_CRITERIA){return criteriaFlat(schema).reduce((s,c)=>s+c.max,0);}
-function criteriaLabel(key){const c=criteriaFlat().concat(criteriaFlat(PERSUASIVE_CRITERIA),criteriaFlat(PROOFREADING_CRITERIA),criteriaFlat(PEEL_CRITERIA)).find(c=>c.key===key);const paragraph=String(key).match(/^peel_(\d+)_/);return c?((paragraph?"Paragraph "+paragraph[1]+": ":"")+c.label):key;}
+function criteriaLabel(key){const c=criteriaFlat().concat(criteriaFlat(PERSUASIVE_CRITERIA),criteriaFlat(PROOFREADING_CRITERIA),criteriaFlat(PEEL_CRITERIA),criteriaFlat(POETRY_CRITERIA)).find(c=>c.key===key);const paragraph=String(key).match(/^peel_(\d+)_/);return c?((paragraph?"Paragraph "+paragraph[1]+": ":"")+c.label):key;}
 
 /* admin: build the score editor under a draft */
 function scoreEditor(bid,existing,promptId,responseText){
   const isTest=String(promptId)===PERSUASIVE_TEST_ID;
-  const schema=isTest?PERSUASIVE_CRITERIA:String(promptId)===PROOFREADING_DRILL_ID?PROOFREADING_CRITERIA:String(promptId)===PEEL_DRILL_ID?PEEL_CRITERIA:WRITING_CRITERIA;adminScoreSchemas[bid]=schema;
+  const schema=isTest?PERSUASIVE_CRITERIA:String(promptId)===PROOFREADING_DRILL_ID?PROOFREADING_CRITERIA:String(promptId)===PEEL_DRILL_ID?PEEL_CRITERIA:String(promptId)===POETRY_DRILL_ID?POETRY_CRITERIA:WRITING_CRITERIA;adminScoreSchemas[bid]=schema;
   const sc={...((existing&&existing.scores)||{})};
   if(isTest&&sc.test_mcq==null){const match=String(responseText||"").match(/^Multiple choice: (\d+) \/ 30$/m);if(match&&Number(match[1])<=30)sc.test_mcq=Number(match[1]);}
-  let html='<div class="scorewrap"><label>'+(isTest?'Persuasive test score':String(promptId)===PROOFREADING_DRILL_ID?'Proofreading score':String(promptId)===PEEL_DRILL_ID?'PEEL practice score':'Selective score')+'</label>';
+  let html='<div class="scorewrap"><label>'+(isTest?'Persuasive test score':String(promptId)===PROOFREADING_DRILL_ID?'Proofreading score':String(promptId)===PEEL_DRILL_ID?'PEEL practice score':String(promptId)===POETRY_DRILL_ID?'Poetry score':'Selective score')+'</label>';
   Object.keys(schema).forEach(setName=>{
     html+='<div class="scoreset"><div class="scoresetname">'+esc(setName)+'</div>';
     schema[setName].forEach(c=>{
@@ -1066,7 +1068,7 @@ function renderDashboard() {
   $("dashYear").textContent = student.yearLevel ? "Year " + student.yearLevel : "";
   $("studentFeedbackCount").textContent = (ctx.feedbackInbox || []).length;
   const history = ctx.readingHistory || [];
-  const marks = history.filter(row => row.score != null && row.score !== "" &&
+  const marks = history.filter(row => !WRITING_DRILLS[row.paperId]?.repeat && row.score != null && row.score !== "" &&
     Number(row.outOf) > 0 && Number.isFinite(Number(row.score)));
   $("studentPaperCount").textContent = history.length;
   $("studentAverageTile").hidden = marks.length === 0;
@@ -1158,6 +1160,7 @@ function taskEl(task, done) {
     action(taskActionLabel(task, source), () => startTask(task));
     return row;
   }
+  if (drill?.repeat) action("Do another one", () => startTask(task));
   if (isWriting) action("View submission", () => viewTaskSubmission(task));
   if (feedback) {
     action("Feedback", () => {
