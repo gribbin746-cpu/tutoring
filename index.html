@@ -517,6 +517,7 @@ body {
               <nav class="section-nav admin-nav" id="adminNav" aria-label="Tutor records">
                 <button type="button" data-admin-view="writing">Writing <span class="count" id="adminWritingCount"></span></button>
                 <button type="button" data-admin-view="reading">Reading <span class="count" id="adminReadingCount"></span></button>
+                <button type="button" data-admin-view="proofreading">Proofreading <span class="count" id="adminProofreadingCount"></span></button>
                 <button type="button" data-admin-view="tasks">Assignments <span class="count" id="adminTaskCount"></span></button>
               </nav>
               <div class="admin-filters">
@@ -1089,13 +1090,13 @@ function renderTasks() {
   const allTasks = studentTasks();
   const filter = $("taskTypeFilter").value || "all";
   const tasks = filter === "all" ? allTasks : allTasks.filter(task => task.type === filter);
-  const pending = tasks.filter(task => !submittedTask(task)).sort((a, b) => {
+  const pending = tasks.filter(task => !taskDone(task)).sort((a, b) => {
     const first = Date.parse(a.dueDate) || Infinity;
     const second = Date.parse(b.dueDate) || Infinity;
     return first - second || 0;
   });
-  const completed = tasks.filter(submittedTask).reverse();
-  $("studentTaskCount").textContent = allTasks.filter(task => !submittedTask(task)).length;
+  const completed = tasks.filter(taskDone).reverse();
+  $("studentTaskCount").textContent = allTasks.filter(task => !taskDone(task)).length;
   list.replaceChildren(...pending.map(task => taskEl(task, false)));
   if (!pending.length) {
     const notice = document.createElement("p");
@@ -1129,6 +1130,20 @@ function studentTasks() {
   return localTasks.filter(item => !tasks.some(task => String(task.sourceId) === item.sourceId)).concat(tasks);
 }
 
+/* Daily exercises go back on the list each morning, Sydney time. */
+const sydneyDay = value => {
+  const date = new Date(value);
+  return Number.isNaN(+date) ? "" : new Intl.DateTimeFormat("en-CA", {timeZone: "Australia/Sydney"}).format(date);
+};
+function taskDone(task) {
+  const source = String(task.sourceId || "");
+  if (!WRITING_DRILLS[source]?.repeat) return submittedTask(task);
+  const today = sydneyDay(Date.now());
+  const saved = safe(lsGet("noof_proofread5_v1_" + rowKey(student.nameKey)));
+  return (saved?.day === today && !saved.now) ||
+    (ctx.readingHistory || []).some(row => String(row.paperId) === source && sydneyDay(row.date) === today);
+}
+
 function taskEl(task, done) {
   const row = document.createElement("div");
   const due = dueState(task.dueDate);
@@ -1139,7 +1154,7 @@ function taskEl(task, done) {
   const isReading = task.type === "reading";
   const kind = task.type === "revision" ? "Revision" : drill?.label || (isTest ? "Writing test" : isReading ? "Reading" : "Writing");
   const icon = isReading ? IC_READ : task.type === "revision" ? IC_REV : IC_WRITE;
-  const meta = done ? "Submitted" : task.dueDate
+  const meta = drill?.repeat ? (done ? "Done for today" : "One a day") : done ? "Submitted" : task.dueDate
     ? '<span class="due ' + due.cls + '">' + esc(due.label) + '</span>' : isTest ? "Untimed" : "";
   row.innerHTML = '<div class="ticon" aria-hidden="true">' + icon + '</div><div class="tmid"><p class="ttitle">' +
     esc(task.title) + '</p><p class="tmeta">' + kind + (meta ? " · " + meta : "") + '</p></div>';
@@ -1160,7 +1175,7 @@ function taskEl(task, done) {
     action(taskActionLabel(task, source), () => startTask(task));
     return row;
   }
-  if (drill?.repeat) action("Do another one", () => startTask(task));
+  if (drill?.repeat) action("See result", () => startTask(task));
   if (isWriting) action("View submission", () => viewTaskSubmission(task));
   if (feedback) {
     action("Feedback", () => {
@@ -1562,6 +1577,7 @@ const adminView = {
   student: "", section: "writing", editor: "", page: 0, filters: {
     writing: {query: "", status: "all", order: "newest"},
     reading: {query: "", status: "all", order: "newest"},
+    proofreading: {query: "", status: "all", order: "newest"},
     tasks: {query: "", status: "all", order: "newest"},
   },
 };
@@ -1570,6 +1586,7 @@ const submissionOrder = [["newest", "Newest first"], ["oldest", "Oldest first"],
 const adminLists = {
   writing: {search: "Search submissions", status: [["all", "All submissions"], ["unmarked", "Needs feedback"], ["sent", "Feedback sent"]], order: submissionOrder},
   reading: {search: "Search reading results", status: [], order: [...submissionOrder, ["low", "Lowest score"], ["high", "Highest score"]]},
+  proofreading: {search: "Search proofreading", status: [], order: [...submissionOrder, ["low", "Lowest score"], ["high", "Highest score"]]},
   tasks: {search: "Search assignments", status: [["all", "All assignments"], ["pending", "Pending"], ["overdue", "Overdue"], ["submitted", "Submitted"]], order: [["newest", "Newest assigned"], ["oldest", "Oldest assigned"], ["due", "Due date"], ...submissionOrder.slice(2)]},
 };
 const rowKey = value => String(value ?? "").trim().toLowerCase();
@@ -1607,7 +1624,7 @@ function adminRecords(data) {
     return [{row, key, status: feedbackSent(row) ? "sent" : unmarked ? "unmarked" : "archived",
       title: row.prompt_title || prompts.get(rowKey(row.prompt_id)) || "Writing", date: row.timestamp}];
   });
-  const reading = (data.reading || []).flatMap(row => {
+  const results = (data.reading || []).flatMap(row => {
     const key = register(row.name_key);
     return key ? [{row, key, title: papers.get(rowKey(row.paper_id)) || row.paper_id || "Reading", date: row.timestamp}] : [];
   });
@@ -1618,7 +1635,8 @@ function adminRecords(data) {
     const status = submittedTask(row) ? "submitted" : due && dueState(due).cls === "overdue" ? "overdue" : "pending";
     return [{row, key, title: row.title || "Assignment", date: row.assigned_date, due, status}];
   });
-  return {roster, writing, reading, tasks};
+  const daily = entry => Boolean(WRITING_DRILLS[entry.row.paper_id]?.repeat);
+  return {roster, writing, reading: results.filter(entry => !daily(entry)), proofreading: results.filter(daily), tasks};
 }
 let records = null;
 let visibleRecords = [];
@@ -1711,7 +1729,7 @@ function renderAdmin() {
   const person = records.roster.get(adminView.student);
   $("adminStudentName").textContent = person?.display || "All students";
   renderRoster();
-  for (const [section, id] of [["writing","adminWritingCount"],["reading","adminReadingCount"],["tasks","adminTaskCount"]]) {
+  for (const [section, id] of [["writing","adminWritingCount"],["reading","adminReadingCount"],["proofreading","adminProofreadingCount"],["tasks","adminTaskCount"]]) {
     $(id).textContent = records[section].filter(row => !person || row.key === person.key).length;
   }
   renderAdminFilters();
@@ -1770,9 +1788,9 @@ function renderAdminList() {
   $("createWritingHistoryLink").hidden = section !== "writing" || !adminView.student;
   $("adminData").innerHTML = visibleRecords.length
     ? entries.map((entry, index) => renderRecord(section, entry, offset + index)).join("")
-    : '<p class="emptyline">No matching ' + ({writing:"submissions",reading:"reading results",tasks:"assignments"}[section]) + '.</p>';
+    : '<p class="emptyline">No matching ' + ({writing:"submissions",reading:"reading results",proofreading:"proofreading results",tasks:"assignments"}[section]) + '.</p>';
   const skills = $("adminReadingSkills");
-  const totals = section === "reading" && visibleRecords.length
+  const totals = (section === "reading" || section === "proofreading") && visibleRecords.length
     ? aggSkills(visibleRecords.map(entry => safe(entry.row.per_skill_json))) : [];
   skills.hidden = totals.length === 0;
   skills.innerHTML = totals.length ? '<details><summary>Skills across these results</summary>' + totals.map(skillBarRow).join("") + '</details>' : "";
@@ -1830,6 +1848,18 @@ function renderRecord(section, entry, index) {
     const label = entry.status === "sent" ? "Feedback sent" : entry.status === "unmarked" ? "Needs feedback" : "Archived";
     actions = '<span class="pill ' + (entry.status === "sent" ? "sent" : entry.status === "unmarked" ? "pending" : "") + '">' + label + '</span>' +
       '<button type="button" class="btn ghost tiny" data-edit="' + index + '">' + (entry.status === "unmarked" ? "Mark" : "Open") + '</button>';
+  } else if (section === "proofreading") {
+    const work = safe(row.answers_json) || {};
+    const missed = (safe(row.wrong_json) || []).filter(w => w && typeof w === "object");
+    meta = recordMeta(entry, [date, duration(row.time_used_sec), work.passage || missed[0]?.passage]);
+    actions = '<span class="pill">' + esc(row.score) + ' / ' + esc(row.out_of) + ' found</span>';
+    detail = '<details><summary>What was missed (' + missed.length + ')</summary>' + (missed.length
+      ? '<div class="table-wrap"><table class="autopsy"><thead><tr><th scope="col">Type</th><th scope="col">Left as</th><th scope="col">Should be</th></tr></thead><tbody>' +
+        missed.map(w => '<tr><td>' + esc(w.skill) + '</td><td class="pick">' + esc(w.picked) + '</td><td class="corr">' + esc(w.correct) + '</td></tr>').join("") + '</tbody></table></div>'
+      : '<p class="aitemmeta">Nothing missed.</p>') + '</details>';
+    if (work.changedButFine?.length) detail += '<details><summary>Changed but already fine (' + work.changedButFine.length + ')</summary>' +
+      work.changedButFine.map(change => '<p class="aitemmeta">' + esc(change) + '</p>').join("") + '</details>';
+    if (work.typed) detail += '<details><summary>Their edited text</summary><div class="annotdraft">' + esc(work.typed) + '</div></details>';
   } else if (section === "reading") {
     const total = Number(row.out_of);
     const ratio = total > 0 ? Math.round(Number(row.score) / total * 100) : null;

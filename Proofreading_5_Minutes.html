@@ -38,8 +38,10 @@ details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}summar
   <h1>5 minute proofread</h1>
   <p style="margin-top:12px">Pretend you wrote this and you have five minutes left in the test. Fix the mistakes in the text.</p>
   <p>Some parts look wrong but they're fine, so don't change everything.</p>
+  <p>You get one a day.</p>
   <p class="muted" id="past" hidden></p>
-  <div class="row"><button class="btn" id="go">Start</button></div>
+  <div class="row"><button class="btn" id="go">Start</button><button class="btn ghost" id="see" hidden>See today's result</button></div>
+  <p class="muted" id="limit" role="status" style="margin-top:12px"></p>
 </section>
 <section id="work" hidden>
   <p class="muted" id="kind"></p><h1 id="title"></h1>
@@ -50,10 +52,11 @@ details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}summar
   <p class="muted" id="rkind"></p>
   <p class="score" id="score"></p>
   <p class="muted" id="sent" role="status" style="margin-top:8px"></p>
+  <p class="muted" style="margin-top:4px">That's today's one done. There'll be a new one tomorrow.</p>
   <div id="missed"></div><div id="extra"></div>
   <details><summary>What you fixed</summary><div id="fixed"></div></details>
   <details><summary>The whole text, fixed</summary><div class="full" id="full"></div></details>
-  <div class="row"><button class="btn" id="again">Do another one</button><a class="btn ghost" id="back" href="index.html">Back to dashboard</a></div>
+  <div class="row"><a class="btn ghost" id="back" href="index.html">Back to dashboard</a></div>
 </section>
 </main>
 <script>
@@ -76,6 +79,22 @@ const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+'
 function load(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.v===1)return s;}catch(_){}return {v:1,used:[],miss:{},past:[],queue:[],now:null};}
 let mem=load(),timer=null;
 function save(){try{localStorage.setItem(STORE,JSON.stringify(mem));}catch(_){}}
+
+/* ---- one a day, Sydney time ---- */
+const day=v=>{const d=new Date(v);return isNaN(d)?'':new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney'}).format(d);};
+async function post(action,payload,wait=30000){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),wait);
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},redirect:'follow',signal:c.signal,body:JSON.stringify({action,payload})});const d=await r.json();if(!d.success)throw new Error(d.error);return d.data;}finally{clearTimeout(t);}
+}
+// also checks saved scores, so using another device doesn't give a second go
+async function doneToday(){
+  const today=day(Date.now());if(mem.day===today)return true;if(!student)return false;
+  try{const d=await post('login',{name:student},12000);
+    const n=(d.readingHistory||[]).filter(r=>String(r.paperId)===PAPER&&day(r.date)===today).length;
+    return n>(mem.late&&mem.late.day===today?mem.late.n:0);
+  }catch(_){return false;}
+}
+function shut(){$('go').hidden=true;$('see').hidden=!(mem.last&&mem.last.day===day(Date.now()));$('limit').textContent="You've done today's one. Come back tomorrow for a new one.";pastLine();show('start');}
 
 /* ---- making a new text ---- */
 function dictionary(){
@@ -199,7 +218,10 @@ function pastLine(){
   $('past').hidden=!mem.past.length;
   $('past').textContent=mem.past.length?'Your last goes: '+mem.past.slice(-5).map(p=>p.score+'/'+p.out).join(', '):'';
 }
-function begin(){
+async function begin(){
+  $('go').disabled=true;$('limit').textContent='Getting your text…';
+  if(await doneToday()){$('go').disabled=false;shut();return;}
+  $('go').disabled=false;$('limit').textContent='';mem.day=day(Date.now());
   const run=makeText(nextText());
   mem.now={run,text:run.flawed,start:Date.now()};save();openWork();
 }
@@ -216,11 +238,11 @@ function finish(){
   if(!mem.now)return;clearInterval(timer);
   const {run,start}=mem.now,typed=mem.now.text,res=mark(run,typed),used=Math.round(Math.min(LIMIT,Date.now()-start)/1000);
   res.items.forEach(x=>{const k=x.key,v=mem.miss[k]||0;if(x.ok){if(v>1)mem.miss[k]=v-1;else delete mem.miss[k];}else mem.miss[k]=Math.min(4,v+1);});
-  mem.past.push({score:res.score,out:res.items.length,at:Date.now()});mem.past=mem.past.slice(-30);mem.now=null;
+  mem.past.push({score:res.score,out:res.items.length,at:Date.now()});mem.past=mem.past.slice(-30);mem.now=null;mem.day=day(Date.now());mem.last={day:mem.day,run,res};
   const perSkillJson={};res.items.forEach(x=>{const n='Proofreading: '+TYPES[x.type].toLowerCase();perSkillJson[n]=perSkillJson[n]||{c:0,t:0};perSkillJson[n].t++;if(x.ok)perSkillJson[n].c++;});
-  if(student)mem.queue.push({nameKey:student,paperId:PAPER,score:res.score,outOf:res.items.length,timeUsedSec:used,perSkillJson,
+  if(student)mem.queue.push({day:mem.day,body:{nameKey:student,paperId:PAPER,score:res.score,outOf:res.items.length,timeUsedSec:used,perSkillJson,
     answersJson:{passage:run.title,changedButFine:res.extra.map(x=>x.was+' > '+x.now),typed},
-    wrongJson:res.items.filter(x=>!x.ok).map((x,i)=>({q:i+1,skill:TYPES[x.type],picked:x.left||'(deleted)',correct:x.right[0]}))});
+    wrongJson:res.items.filter(x=>!x.ok).map((x,i)=>({q:i+1,skill:TYPES[x.type],picked:x.left||'(deleted)',correct:x.right[0],explanation:x.note,passage:run.title}))}});
   save();showResult(run,res);send();
 }
 function showResult(run,res){
@@ -237,25 +259,25 @@ function showResult(run,res){
 }
 let sending=false;
 async function send(){
-  if(!mem.queue.length){$('sent').textContent=student?'':'Not saved, because this was not opened from your dashboard.';return;}
-  if(sending)return;sending=true;$('sent').textContent='Saving your score…';
+  if(!mem.queue.length){$('sent').textContent=student?'Sent to Hanoof.':"Not sent, because this wasn't opened from your dashboard.";return;}
+  if(sending)return;sending=true;$('sent').textContent='Sending your score…';
   try{
     while(mem.queue.length){
-      const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);let d;
-      try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},redirect:'follow',signal:c.signal,body:JSON.stringify({action:'submitReading',payload:mem.queue[0]})});d=await r.json();}finally{clearTimeout(t);}
-      if(!d.success)throw new Error(d.error);
+      const item=mem.queue[0],today=day(Date.now());await post('submitReading',item.body||item);
+      if(item.day&&item.day!==today)mem.late={day:today,n:(mem.late&&mem.late.day===today?mem.late.n:0)+1};
       mem.queue.shift();save();
     }
-    $('sent').textContent='Score saved.';
-  }catch(_){$('sent').textContent="Your score didn't save. It will try again next time you open this page.";}
+    $('sent').textContent='Sent to Hanoof.';
+  }catch(_){$('sent').textContent="Your score didn't send. It will try again next time you open this page.";}
   sending=false;
 }
-$('go').onclick=$('again').onclick=begin;$('finish').onclick=finish;
+$('go').onclick=begin;$('see').onclick=()=>{showResult(mem.last.run,mem.last.res);send();};$('finish').onclick=finish;
 $('editor').addEventListener('input',()=>{if(!mem.now)return;mem.now.text=$('editor').value;save();fit();});
 window.addEventListener('resize',()=>{if(!$('work').hidden)fit();});
 if(student){$('home').href='index.html?student='+encodeURIComponent(student);$('back').href=$('home').href+'&done=reading';}
 pastLine();
-if(mem.now){if(Date.now()-mem.now.start>=LIMIT)finish();else openWork();}else if(mem.queue.length)send();
+if(mem.now){if(Date.now()-mem.now.start>=LIMIT)finish();else openWork();}
+else{if(mem.day===day(Date.now()))shut();else doneToday().then(d=>{if(d&&!mem.now)shut();});if(mem.queue.length)send();}
 </script>
 </body>
 </html>
