@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poems: find the proof 2 · Noof</title>
+<style>
+:root{color-scheme:light;--navy:#102e4b;--navy-ink:#10283f;--blue:#214d76;--bg:#f4f6f8;--ink:#182938;--muted:#536476;--border:#d6e0e8;--line:#e7edf2;--soft:#edf3f8;--gold:#ac863a;--ok:#226543;--err:#9c312d;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--read:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+h1,h2,h3,p{margin:0}h1,h2{color:var(--navy-ink);font-family:var(--read);line-height:1.2}
+h1{font-size:clamp(1.6rem,4vw,2.1rem)}h2{font-size:1.4rem}
+button,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #926914;outline-offset:2px}
+a{color:var(--blue);text-underline-offset:3px}.muted{color:var(--muted);font-size:.9rem}
+.top{background:var(--navy);color:#fff;border-bottom:2px solid var(--gold)}
+.top div{max-width:1240px;margin:auto;min-height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+.top a{color:#fff;font:600 1.2rem var(--read);text-decoration:none}
+main{max-width:1240px;margin:auto;padding:22px 16px 60px}
+.intro p+p{margin-top:6px}.intro p{margin-top:10px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;border-bottom:1px solid var(--border);margin:18px 0 16px}
+nav button,.swap button{min-height:44px;padding:8px 4px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:650}
+nav button[aria-current]{border-color:var(--gold);color:var(--navy)}
+.swap{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+.poems{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px}
+.poem+.poem{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.by{color:var(--muted);font-size:.88rem;margin:3px 0 14px}
+.text{white-space:pre-wrap;font:18px/1.7 var(--read);overflow-wrap:anywhere}
+.words{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.q{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;margin:0 0 14px}
+.q legend{float:left;width:100%;padding:0;font-weight:650;color:var(--navy-ink)}.q legend span{color:var(--muted);margin-right:8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.opt{display:flex;gap:10px;padding:8px 6px;border-radius:7px;cursor:pointer;clear:both}.opt:hover{background:var(--soft)}.opt input{width:18px;height:18px;margin:4px 0 0;flex:none;accent-color:var(--navy)}
+.ql{display:block;margin-top:12px;font-size:.88rem;font-weight:650;color:var(--navy-ink)}
+.q textarea{display:block;width:100%;min-height:52px;margin-top:5px;padding:9px 11px;border:1px solid #b9c7d3;border-radius:7px;background:#fff;color:var(--ink);font:16px/1.5 var(--read);resize:vertical}
+.q textarea.bad{border-color:var(--err)}.note{color:var(--err);font-size:.86rem;min-height:0;margin-top:4px}
+.btn{min-height:44px;padding:9px 18px;border:1px solid var(--navy);border-radius:7px;background:var(--navy);color:#fff;font-weight:650}
+.btn.ghost{background:#fff;color:var(--navy-ink);border-color:var(--border);text-decoration:none;display:inline-flex;align-items:center}.btn:disabled{opacity:.6;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px}
+@media(max-width:860px){
+ .swap{display:flex;gap:18px;position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--border);margin-bottom:14px}
+ .swap button{flex:1}.swap button[aria-pressed=true]{border-color:var(--gold);color:var(--navy)}
+ .cols{display:block}.poems{position:static;max-height:none}.cols[data-show=poems] .qs,.cols[data-show=qs] .poems{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div><a id="home" href="index.html">Noof</a></div></header>
+<main>
+<section id="done" class="card" hidden><h1>Sent</h1><p style="margin-top:10px">Hanoof will mark it and go through it with you.</p><div class="row"><a class="btn ghost" id="back" href="index.html">Back to dashboard</a></div></section>
+<div id="work">
+  <div class="intro"><h1>Poems: find the proof 2</h1>
+  <p>No quote, no answer. Pick your answer, copy the line that proves it and paste it underneath, then explain how it proves your answer.</p>
+  <p>Keep the quote under 20 words, and don't just use words that are already in the question. When you explain, pick the words in your quote that matter and say what they tell you. There's no timer.</p></div>
+  <nav id="nav" aria-label="Poems"></nav>
+  <div class="swap" id="swap"><button type="button" data-show="poems" aria-pressed="true">Poems</button><button type="button" data-show="qs" aria-pressed="false">Questions</button></div>
+  <div class="cols" id="cols" data-show="poems"><div class="poems" id="poems" tabindex="0" aria-label="Poems"></div>
+  <div class="qs"><div id="qs"></div>
+    <div class="row"><button class="btn ghost" id="next" type="button">Next poems</button><button class="btn" id="send" type="button">Send to Hanoof</button></div>
+    <p class="muted" id="status" role="status" style="margin-top:12px"></p></div></div>
+</div>
+</main>
+<script>
+'use strict';
+const API='https://script.google.com/macros/s/AKfycbyY7uCEPmhqsTrgaKwMR0M-i0X1nsDmov-HoxdnAlGEzDJMjZdhbgsOEjDwDaBETym_9g/exec';
+const TASK='writing-poetry-proof-20261225',TITLE='Poems: find the proof 2';
+const POEMS={"unseeing": {"title": "The Self-Unseeing", "by": "Thomas Hardy", "src": "Poems of the Past and the Present, 1901", "url": "https://www.gutenberg.org/ebooks/3168", "text": "Here is the ancient floor,\nFootworn and hollowed and thin,\nHere was the former door\nWhere the dead feet walked in.\n\nShe sat here in her chair,\nSmiling into the fire;\nHe who played stood there,\nBowing it higher and higher.\n\nChildlike, I danced in a dream;\nBlessings emblazoned that day;\nEverything glowed with a gleam;\nYet we were looking away!", "words": "hollowed: worn down into a dip. former: from an earlier time. emblazoned: decorated brightly, so that everyone can see it."}, "shutout": {"title": "Shut Out", "by": "Christina Rossetti", "src": "Goblin Market and Other Poems, 1862", "url": "https://www.gutenberg.org/ebooks/16950", "text": "The door was shut. I looked between\nIts iron bars; and saw it lie,\nMy garden, mine, beneath the sky,\nPied with all flowers bedewed and green:\n\nFrom bough to bough the song-birds crossed,\nFrom flower to flower the moths and bees;\nWith all its nests and stately trees\nIt had been mine, and it was lost.\n\nA shadowless spirit kept the gate,\nBlank and unchanging like the grave.\nI peering through said: \"Let me have\nSome buds to cheer my outcast state.\"\n\nHe answered not. \"Or give me, then,\nBut one small twig from shrub or tree;\nAnd bid my home remember me\nUntil I come to it again.\"\n\nThe spirit was silent; but he took\nMortar and stone to build a wall;\nHe left no loophole great or small\nThrough which my straining eyes might look:\n\nSo now I sit here quite alone\nBlinded with tears; nor grieve for that,\nFor nought is left worth looking at\nSince my delightful land is gone.\n\nA violet bed is budding near,\nWherein a lark has made her nest:\nAnd good they are, but not the best;\nAnd dear they are, but not so dear.", "words": "pied: covered in patches of different colours. bedewed: wet with dew. outcast: sent away and not allowed back. loophole: a small gap in a wall. nought: nothing."}, "adlestrop": {"title": "Adlestrop", "by": "Edward Thomas", "src": "Poems, 1917", "url": "https://www.gutenberg.org/ebooks/22423", "text": "Yes. I remember Adlestrop—\nThe name, because one afternoon\nOf heat the express-train drew up there\nUnwontedly. It was late June.\n\nThe steam hissed. Someone cleared his throat.\nNo one left and no one came\nOn the bare platform. What I saw\nWas Adlestrop—only the name\n\nAnd willows, willow-herb, and grass,\nAnd meadowsweet, and haycocks dry,\nNo whit less still and lonely fair\nThan the high cloudlets in the sky.\n\nAnd for that minute a blackbird sang\nClose by, and round him, mistier,\nFarther and farther, all the birds\nOf Oxfordshire and Gloucestershire.", "words": "Adlestrop: a small village in England. unwontedly: when it does not usually happen. meadowsweet: a wild white flower. haycocks: small piles of hay. no whit less: not one bit less."}, "railway": {"title": "From a Railway Carriage", "by": "Robert Louis Stevenson", "src": "A Child's Garden of Verses, 1885", "url": "https://www.gutenberg.org/ebooks/19722", "text": "Faster than fairies, faster than witches,\nBridges and houses, hedges and ditches;\nAnd charging along like troops in a battle,\nAll through the meadows the horses and cattle:\nAll of the sights of the hill and the plain\nFly as thick as driving rain;\nAnd ever again in the wink of an eye,\nPainted stations whistle by.\n\nHere is a child who clambers and scrambles,\nAll by himself and gathering brambles;\nHere is a tramp who stands and gazes;\nAnd there is the green for stringing the daisies!\nHere is a cart run away in the road\nLumping along with man and load;\nAnd here is a mill and there is a river,\nEach a glimpse and gone forever!", "words": "troops: soldiers. brambles: blackberries. tramp: a person with no home who travels on foot. green: a grassy area in a village. lumping: moving heavily."}, "ozymandias": {"title": "Ozymandias", "by": "Percy Bysshe Shelley", "src": "The Examiner, 1818", "url": "https://poets.org/poem/ozymandias", "text": "I met a traveller from an antique land\nWho said: \"Two vast and trunkless legs of stone\nStand in the desert . . . Near them, on the sand,\nHalf sunk, a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed:\nAnd on the pedestal these words appear:\n'My name is Ozymandias, king of kings:\nLook on my works, ye Mighty, and despair!'\nNothing beside remains. Round the decay\nOf that colossal wreck, boundless and bare\nThe lone and level sands stretch far away.\"", "words": "Ozymandias: a Greek name for an Egyptian king, Ramesses the Second. trunkless: with no body. visage: a face. pedestal: the block a statue stands on. colossal: huge."}, "tide": {"title": "The Tide Rises, the Tide Falls", "by": "Henry Wadsworth Longfellow", "src": "Ultima Thule, 1880", "url": "https://rpo.library.utoronto.ca/poems/tide-rises-tide-falls", "text": "The tide rises, the tide falls,\nThe twilight darkens, the curlew calls;\nAlong the sea-sands damp and brown\nThe traveller hastens toward the town,\nAnd the tide rises, the tide falls.\n\nDarkness settles on roofs and walls,\nBut the sea, the sea in the darkness calls;\nThe little waves, with their soft, white hands,\nEfface the footprints in the sands,\nAnd the tide rises, the tide falls.\n\nThe morning breaks; the steeds in their stalls\nStamp and neigh, as the hostler calls;\nThe day returns, but nevermore\nReturns the traveller to the shore,\nAnd the tide rises, the tide falls.", "words": "curlew: a bird that lives near the shore. efface: rub out. steeds: horses. hostler: a person who looks after horses."}};
+const SECTIONS=[{"name": "Places they can't go back to", "poems": ["unseeing", "shutout"]}, {"name": "Two trains", "poems": ["adlestrop", "railway"]}, {"name": "What gets left behind", "poems": ["ozymandias", "tide"]}];
+const QUESTIONS=[{"p": ["unseeing"], "q": "What do we learn about the building in the first stanza?", "o": ["It has been empty since the family died.", "The floor was replaced when it wore thin.", "A way in that people once used is gone.", "The door was moved to make room to dance."]}, {"p": ["unseeing"], "q": "Why does the speaker call them \"dead feet\"?", "o": ["The people who came in have since died.", "The people who came in were worn out.", "The speaker thinks the house has ghosts.", "The visitors came in without any noise."]}, {"p": ["unseeing"], "q": "What is the man doing in the second stanza?", "o": ["Bending down low to greet the woman.", "Building up the fire until it blazes.", "Lifting the child up as they dance.", "Playing music that keeps on climbing."]}, {"p": ["unseeing"], "q": "What does the speaker admit at the very end?", "o": ["They were ashamed to be seen dancing.", "They did not notice how happy they were.", "They could not bear to watch the fire die.", "They have forgotten most of what was said."]}, {"p": ["shutout"], "q": "Why does it hurt the speaker to look at the garden?", "o": ["It has died since they were sent away.", "It is thriving, and it used to be theirs.", "It is thriving, but they never went in.", "It was given to somebody who ruined it."]}, {"p": ["shutout"], "q": "How is the speaker's second request different from the first?", "o": ["It asks to go back in.", "It sounds angrier.", "It offers a swap.", "It asks for less."]}, {"p": ["shutout"], "q": "How does the spirit reply to the speaker?", "o": ["He says nothing and blocks the last view.", "He says no and orders the speaker to leave.", "He explains why the garden had to be shut.", "He gives in and passes out a single twig."]}, {"p": ["shutout"], "q": "What does the last stanza show about the speaker?", "o": ["The violets have slowly made up for losing the garden.", "Being so upset has hidden everything growing nearby.", "Something good is near but it can't replace the garden.", "The lark has flown out of the garden to bring comfort."]}, {"p": ["unseeing", "shutout"], "q": "How did the two speakers lose what they once had?", "o": ["One gave it away and the other had it stolen.", "One was too young and the other was too old for it.", "One left to find work and the other was sent away.", "One lost it to time and the other was kept out."]}, {"p": ["adlestrop"], "q": "Why has the name Adlestrop stayed with the speaker?", "o": ["The train had never been so late before.", "The train stopped where it normally wouldn't.", "He had gone there to meet an old friend.", "He had been told about it as a young child."]}, {"p": ["adlestrop"], "q": "What is the mood on the platform in the second stanza?", "o": ["Tense, because somebody is being watched.", "Gloomy, because everyone has gone home.", "Still, because almost nothing happens.", "Friendly, because strangers start to talk."]}, {"p": ["adlestrop"], "q": "What did the speaker see while he was there?", "o": ["The sign and the plants around it.", "The village from the top of a hill.", "The houses but none of the people.", "The birds that he could hear singing."]}, {"p": ["adlestrop"], "q": "What happens to the birdsong in the last stanza?", "o": ["It fades away as the train begins to leave.", "It seems to spread across the countryside.", "It is drowned out by the hiss of the steam.", "It comes from the same bird the whole time."]}, {"p": ["railway"], "q": "The horses and cattle are \"charging along\". What is really happening?", "o": ["They are being rounded up by a group of soldiers.", "They are running from the noise the train makes.", "They are looking for shelter from the heavy rain.", "They only seem to move because the train does."]}, {"p": ["railway"], "q": "Who in the second stanza is least like the train?", "o": ["The tramp, who stays in one place.", "The child, who climbs about alone.", "The man, who is riding on the cart.", "Nobody, as they are all in a hurry."]}, {"p": ["railway"], "q": "What does the passenger understand by the end?", "o": ["He will see it all again on the way home.", "He would like the train to go even faster.", "He sees each thing once and then loses it.", "He has missed the station where he gets off."]}, {"p": ["adlestrop", "railway"], "q": "Why do the two passengers notice such different things?", "o": ["One knows the area and the other is a stranger.", "One travels in summer and the other in winter.", "One enjoys the trip and the other is bored by it.", "One has stopped and the other is rushing past."]}, {"p": ["ozymandias"], "q": "What can still be seen of the statue itself?", "o": ["The body but not the head.", "The legs and part of the face.", "The head and one huge hand.", "The block and nothing else."]}, {"p": ["ozymandias"], "q": "What kind of ruler does the face show?", "o": ["One who was tired of being in charge.", "One who was afraid of losing power.", "One who looked down on other people.", "One who was trusted by his people."]}, {"p": ["ozymandias"], "q": "What does the poem suggest the sculptor did well?", "o": ["He understood what the king was like.", "He made the king look kinder than he was.", "He built something that would never break.", "He kept his real feelings out of his work."]}, {"p": ["ozymandias"], "q": "Why do the king's words not work the way he wanted?", "o": ["The traveller has remembered them wrongly.", "The sculptor changed them to make fun of him.", "The people nearby have never learned to read.", "The things he was boasting about are gone."]}, {"p": ["tide"], "q": "How does the second stanza make the waves seem?", "o": ["Gentle, even as they wipe things away.", "Violent, as they crash down on the sand.", "Playful, as they chase after the traveller.", "Weary, as they have been rolling all night."]}, {"p": ["tide"], "q": "What does the last stanza suggest about the traveller?", "o": ["He is late but will be back by dark.", "He has found a job with the horses.", "He has gone, and he may have died.", "He has gone home by another road."]}, {"p": ["tide"], "q": "Why might the poet finish every stanza with the same line?", "o": ["To show the sea is reaching the town.", "To show the sea carries on without us.", "To show the traveller comes every day.", "To show how dangerous the sea can be."]}, {"p": ["ozymandias", "tide"], "q": "What do the desert and the sea do in these two poems?", "o": ["They trap travellers who have lost their way.", "They keep old secrets hidden from everyone.", "They outlast the marks that people leave.", "They make people proud of what they built."]}];
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
+let student=(params.get('student')||'').trim().toLowerCase();
+const STORE='noof_poems_v1_'+(student||'guest')+'_'+TASK;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mem={v:1,a:{},k:{},w:{},sec:0,sent:false,ms:0},sending=false;
+try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.v===1)mem={...mem,...s};}catch(_){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(mem));return true;}catch(_){return false;}};
+const plain=s=>' '+(String(s).toLowerCase().replace(/[’‘]/g,"'").match(/[a-z0-9]+(?:'[a-z]+)?/g)||[]).join(' ')+' ';
+const count=s=>plain(s).trim().split(' ').filter(Boolean).length;
+const secOf=i=>SECTIONS.findIndex(s=>s.poems.includes(QUESTIONS[i].p[0]));
+const qid=(i,p)=>i+':'+p;
+
+function problem(i,p){
+  const t=(mem.k[qid(i,p)]||'').trim();if(!t)return 'empty';
+  const two=QUESTIONS[i].p.length>1,name=two?POEMS[p].title:'the poem',bits=t.split(/\s*(?:\.\.\.|…|\[\.\.\.\])\s*/).filter(b=>plain(b).trim());
+  if(!bits.length||!bits.every(b=>plain(POEMS[p].text).includes(plain(b))))return "That isn't in "+name+'. Copy it straight from the poem.';
+  if(count(t)<2)return 'One word is not enough. Give the phrase around it.';
+  if(count(t)>=20)return 'Too long. Cut it down to the part that proves your answer.';
+  const inQ=plain(QUESTIONS[i].q).split(' '),small=['and','the','a','of','in','to','at','on','is','it'];
+  if(plain(t).split(' ').every(w=>inQ.includes(w)||small.includes(w)))return 'Those words are already in the question. Find something else that proves it.';
+  return '';
+}
+function whyProblem(i){
+  const t=(mem.w[i]||'').trim();if(!t)return 'empty';
+  if(count(t)<8)return 'Say a bit more. How does the quote show your answer is right?';
+  const seen=plain(QUESTIONS[i].p.map(p=>mem.k[qid(i,p)]||'').join(' ')+' '+(mem.a[i]==null?'':QUESTIONS[i].o[mem.a[i]])+' '+QUESTIONS[i].q).split(' ');
+  if(plain(t).trim().split(' ').filter(w=>!seen.includes(w)).length<3)return "You've repeated the quote or the answer. Say what the quote tells you.";
+  return '';
+}
+const ready=i=>mem.a[i]!=null&&QUESTIONS[i].p.every(p=>!problem(i,p))&&!whyProblem(i);
+
+function draw(){
+  $('nav').innerHTML=SECTIONS.map((s,k)=>'<button type="button" data-sec="'+k+'"'+(k===mem.sec?' aria-current="true"':'')+'>'+esc(s.name)+'</button>').join('');
+  $('poems').innerHTML=SECTIONS[mem.sec].poems.map(k=>{const p=POEMS[k];return '<article class="poem"><h2>'+esc(p.title)+'</h2><p class="by">'+esc(p.by)+'. <a href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.src)+'</a></p><div class="text">'+esc(p.text)+'</div><p class="words">'+esc(p.words)+'</p></article>';}).join('');
+  $('poems').scrollTop=0;
+  $('qs').innerHTML=QUESTIONS.map((q,i)=>secOf(i)!==mem.sec?'':'<div class="q" id="q'+i+'"><fieldset><legend><span>'+(i+1)+'</span>'+(q.p.length>1?'Both poems. ':POEMS[q.p[0]].title+'. ')+esc(q.q)+'</legend>'+
+    q.o.map((o,j)=>'<label class="opt"><input type="radio" name="a'+i+'" value="'+j+'"'+(mem.a[i]===j?' checked':'')+'><span>'+'ABCD'[j]+'. '+esc(o)+'</span></label>').join('')+'</fieldset>'+
+    q.p.map(p=>'<label class="ql" for="k'+i+p+'">'+(q.p.length>1?'Quote: '+esc(POEMS[p].title):'Quote')+'</label><textarea id="k'+i+p+'" data-i="'+i+'" data-p="'+p+'" rows="2" spellcheck="false" autocomplete="off">'+esc(mem.k[qid(i,p)]||'')+'</textarea><p class="note" id="n'+i+p+'" role="status"></p>').join('')+
+    '<label class="ql" for="w'+i+'">'+(q.p.length>1?'How do these quotes prove your answer?':'How does this quote prove your answer?')+'</label><textarea id="w'+i+'" class="why" data-w="'+i+'" rows="3" autocomplete="off">'+esc(mem.w[i]||'')+'</textarea><p class="note" id="m'+i+'" role="status"></p></div>').join('');
+  $('next').hidden=mem.sec===SECTIONS.length-1;
+  $('qs').querySelectorAll('textarea').forEach(check);progress();
+}
+function check(t){if(t.dataset.w!=null){const e=whyProblem(+t.dataset.w),bad=e&&e!=='empty';$('m'+t.dataset.w).textContent=bad?e:'';t.classList.toggle('bad',!!bad);return;}const e=problem(+t.dataset.i,t.dataset.p),bad=e&&e!=='empty';$('n'+t.dataset.i+t.dataset.p).textContent=bad?e:'';t.classList.toggle('bad',!!bad);}
+function progress(m){const n=QUESTIONS.filter((_,i)=>ready(i)).length;$('status').textContent=m||n+' of '+QUESTIONS.length+' done. Your work saves on this device.';}
+function go(k,top=true){mem.sec=k;save();draw();if(top)window.scrollTo(0,0);pane('poems');}
+function pane(s){$('cols').dataset.show=s;$('swap').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===s));}
+const spot={poems:0,qs:0};
+$('swap').onclick=e=>{const b=e.target.closest('button');if(!b)return;const now=$('cols').dataset.show;if(now===b.dataset.show)return;spot[now]=window.scrollY;pane(b.dataset.show);window.scrollTo(0,spot[b.dataset.show]||$('swap').offsetTop);};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){spot.poems=spot.qs=0;go(+b.dataset.sec);}};
+$('next').onclick=()=>{spot.poems=spot.qs=0;go(mem.sec+1);};
+$('qs').addEventListener('change',e=>{if(e.target.type==='radio'){mem.a[+e.target.name.slice(1)]=+e.target.value;save();progress();}});
+$('qs').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;if(t.dataset.w!=null)mem.w[t.dataset.w]=t.value;else mem.k[qid(t.dataset.i,t.dataset.p)]=t.value;save();if(t.classList.contains('bad'))check(t);progress();});
+$('qs').addEventListener('focusout',e=>{if(e.target.tagName==='TEXTAREA')check(e.target);});
+$('qs').addEventListener('paste',e=>{if(e.target.tagName==='TEXTAREA')setTimeout(()=>check(e.target),0);});
+
+async function call(action,payload){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},redirect:'follow',signal:c.signal,body:JSON.stringify({action,payload})});const d=await r.json();if(!d.success)throw new Error(d.error||'failed');return d.data;}finally{clearTimeout(t);}
+}
+async function alreadySent(){const d=await call('login',{name:student});if(d.profile)student=String(d.profile.nameKey);return (d.assignments||[]).some(t=>String(t.sourceId)===TASK&&String(t.status).toLowerCase()==='submitted');}
+function report(){
+  const out=[TITLE,'Answers: '+QUESTIONS.map((_,i)=>(i+1)+'ABCD'[mem.a[i]]).join(' '),''];
+  QUESTIONS.forEach((q,i)=>{out.push((i+1)+'. '+(q.p.length>1?'Both poems':POEMS[q.p[0]].title)+'. '+q.q,'Answer: '+'ABCD'[mem.a[i]]+'. '+q.o[mem.a[i]]);q.p.forEach(p=>out.push((q.p.length>1?'Quote, '+POEMS[p].title:'Quote')+': '+mem.k[qid(i,p)].trim().replace(/\s*\n\s*/g,' / ')));out.push('Why: '+mem.w[i].trim().replace(/\s*\n\s*/g,' '),'');});
+  return out.join('\n');
+}
+function finished(){mem.sent=true;save();$('work').hidden=true;$('done').hidden=false;window.scrollTo(0,0);}
+$('send').onclick=async()=>{
+  if(sending)return;
+  const left=QUESTIONS.map((_,i)=>i).filter(i=>!ready(i));
+  if(left.length){if(secOf(left[0])!==mem.sec)go(secOf(left[0]),false);pane('qs');$('q'+left[0]).scrollIntoView({block:'center'});progress('Still to finish: '+left.map(i=>i+1).join(', ')+'.');return;}
+  if(!student){progress('Open this from your dashboard so it can be sent.');return;}
+  sending=true;$('send').disabled=true;progress('Sending…');
+  try{
+    if(await alreadySent()){finished();return;}
+    const text=report();
+    await call('submitWriting',{nameKey:student,promptId:TASK,promptTitle:TITLE,wordCount:Object.values(mem.w).reduce((n,s)=>n+count(s),0),timeUsedSec:Math.round(mem.ms/1000),responseText:text});finished();
+  }catch(_){
+    let ok=false;try{ok=await alreadySent();}catch(_){}
+    if(ok)finished();else progress("It didn't send. Your answers are still here, so try again in a minute.");
+  }finally{sending=false;$('send').disabled=false;}
+};
+setInterval(()=>{if(!document.hidden&&!mem.sent){mem.ms+=5000;save();}},5000);
+if(student){$('home').href='index.html?student='+encodeURIComponent(student);$('back').href=$('home').href+'&done=writing';}
+draw();if(mem.sent)finished();else if(student)alreadySent().then(s=>{if(s)finished();}).catch(()=>{});
+</script>
+</body>
+</html>
