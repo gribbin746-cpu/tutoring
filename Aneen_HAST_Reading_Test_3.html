@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HAST Reading Practice 3 | Gribbin Tutoring</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#182736;background:#f5f6f8;--blue:#113d66;--line:#cdd6df;--muted:#4c5e70;--pale:#edf4fa}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2}h1{font-size:clamp(1.55rem,4vw,2.25rem)}h2{font-size:1.4rem}h3{font-size:1.05rem}a{color:var(--blue);text-underline-offset:3px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #a86711;outline-offset:3px}header.site{background:#103450;color:#fff}header.site div{max-width:1180px;margin:auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}header.site a{color:inherit;text-decoration:none;font-weight:650}#clock{font-variant-numeric:tabular-nums;font-weight:700}#clock.late{color:#ffcd91}
+main{width:min(1140px,calc(100% - 32px));margin:24px auto 36px}.meta{margin-top:4px;color:var(--muted);font-size:.9rem}.panel{border:1px solid var(--line);background:#fff;border-radius:9px;padding:18px;min-width:0}.start,.results{margin-top:16px;max-width:670px}.start p+p{margin-top:10px}.start button{margin-top:14px}.grid{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:14px;margin-top:16px}.reading{max-height:calc(100vh - 164px);overflow:auto}.reading p{margin-top:12px;font-family:Georgia,serif;font-size:1.05rem}.reading h3{margin-top:15px}.para{font: .74rem system-ui,sans-serif;color:var(--muted);margin-right:8px}.reading .verse{padding-left:12px;border-left:2px solid var(--line)}.table-wrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:.83rem;line-height:1.35}caption{text-align:left;font-weight:700;padding-bottom:4px}td,th{text-align:left;padding:5px 7px;border:1px solid var(--line)}th{background:var(--pale)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 11px;color:inherit}button:hover:enabled{background:var(--pale)}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover:enabled{background:#1a527f}.question-top,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.question-top{font-size:.87rem;color:var(--muted)}#flag[aria-pressed="true"]{background:#fff0d8;color:#614007}#stem{font:650 1.1rem/1.4 system-ui,sans-serif;margin:12px 0}.options{display:grid;gap:7px}.option{display:grid;grid-template-columns:16px 18px 1fr;align-items:baseline;gap:7px;border:1px solid var(--line);padding:8px 10px;border-radius:6px;font-size:.94rem}.option input{margin:0;accent-color:var(--blue)}.option:has(input:checked){background:var(--pale);border-color:#6687a4}.option.correct{background:#e8f4eb;border-color:#86a790}.option.wrong{background:#fcecea;border-color:#ca8f89}#explanation{margin-top:10px;padding:9px 11px;background:#f3f5f7;font-size:.9rem}.actions{margin-top:13px}
+nav{margin:12px 0 0}.numbers{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.numbers button{font-size:.82rem;padding:4px 2px;min-height:32px;position:relative}.numbers button.answered{background:#e7eef5}.numbers button[aria-current="step"]{border:2px solid var(--blue);font-weight:750}.numbers button.flagged::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#a86711}
+#progress,#save-note,#sent{font-size:.85rem;color:var(--muted)}#save-note:not(:empty),#sent:not(:empty){margin-top:8px}.results h2{margin-bottom:10px}.results .actions{justify-content:flex-start}#skills{margin-top:12px;max-width:440px}.foot{margin-top:17px;font-size:.75rem;color:var(--muted)}dialog{width:min(390px,calc(100% - 32px));border:1px solid var(--line);border-radius:9px;padding:18px;color:inherit}dialog p{margin-top:7px}dialog::backdrop{background:#112b45aa}
+@media(max-width:760px){main{width:calc(100% - 24px);margin-top:16px}.grid{grid-template-columns:1fr}.reading{max-height:min(36vh,360px)}.panel{padding:13px}.numbers{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.context{color:var(--muted);font:.88rem/1.45 system-ui,sans-serif!important}.reading small{color:var(--muted)}.vl{display:flex;justify-content:space-between;gap:12px}.vl i{color:var(--muted);font:.78rem system-ui,sans-serif;align-self:center}.chart{display:block;width:100%;height:auto;margin-top:8px}.chart text{font:13px system-ui,sans-serif;fill:#33475a}.reading .charttitle{font:700 .83rem system-ui,sans-serif;margin-top:16px}
+</style>
+</head>
+<body>
+<header class="site"><div><a id="dashboard" href="https://gribbin746-cpu.github.io/tutoring/">Gribbin Tutoring</a></div></header>
+<main>
+  <h1>HAST Reading Practice 3</h1>
+  <p class="meta">35 questions · No time limit</p>
+  <noscript>Enable JavaScript to open the test.</noscript>
+  <section id="start" class="panel start">
+    <p>Choose one answer for each question. There is no time limit. You can close the page and come back to it on the same device. Answer every question before you submit.</p>
+    <button id="begin" type="button" class="primary">Start test</button>
+  </section>
+
+  <section id="test" hidden>
+    <div class="grid">
+      <article id="reading" class="panel reading" aria-labelledby="text-title" tabindex="0">
+        <h2 id="text-title"></h2>
+        <div id="passage"></div>
+      </article>
+      <section class="panel" aria-labelledby="stem">
+        <div class="question-top">
+          <span id="qnumber"></span>
+          <button type="button" id="flag" aria-pressed="false">Flag</button>
+        </div>
+        <h2 id="stem" tabindex="-1"></h2>
+        <div id="options" class="options" role="group" aria-label="Answer choices"></div>
+        <p id="explanation" hidden></p>
+        <div class="actions">
+          <button id="previous" type="button">Previous</button>
+          <button id="next" type="button">Next</button>
+        </div>
+      </section>
+    </div>
+    <nav aria-label="Questions"><div id="numbers" class="numbers"></div></nav>
+    <div class="actions">
+      <p id="progress"></p>
+      <button id="finish" type="button" class="primary">Submit test</button>
+    </div>
+  </section>
+
+  <section id="results" class="panel results" aria-labelledby="score" hidden>
+    <h2 id="score" tabindex="-1"></h2>
+    <p id="result-note"></p>
+    <div id="skills"></div>
+    <p id="sent" role="status"></p>
+    <div class="actions">
+      <button id="review" type="button">Review answers</button>
+      <button id="download" type="button">Download result</button>
+      <button id="save-result" type="button" class="primary" hidden>Save to portal</button>
+    </div>
+  </section>
+  <p id="save-note" role="status"></p>
+  <footer class="foot">
+    <a href="https://www.acer.org/shared/hast-2024/HAST-24-SIB-Secondary.pdf" target="_blank" rel="noopener">ACER secondary sample</a>
+    · <a href="https://standardebooks.org/ebooks/jerome-k-jerome/three-men-in-a-boat" target="_blank" rel="noopener">Jerome</a>
+    · <a href="https://ibiblio.org/eldritch/jhf/c03.html" target="_blank" rel="noopener">Fabre</a>
+    · <a href="https://www.bom.gov.au/climate/averages/" target="_blank" rel="noopener">Bureau of Meteorology</a>
+    · <a href="https://standardebooks.org/ebooks/robert-frost/north-of-boston" target="_blank" rel="noopener">Frost</a>
+    · <a href="https://transcripts.sl.nsw.gov.au/node/131182" target="_blank" rel="noopener">Cook</a>
+    · <a href="https://rpo.library.utoronto.ca/content/kangaroo" target="_blank" rel="noopener">Field</a>
+  </footer>
+  <dialog id="confirm" aria-labelledby="confirm-heading">
+    <h2 id="confirm-heading">Submit test?</h2>
+    <p id="confirm-note"></p>
+    <form method="dialog" class="actions">
+      <button value="back">Keep working</button>
+      <button value="submit" class="primary">Submit</button>
+    </form>
+  </dialog>
+</main>
+<script>
+"use strict";
+
+const config = {"endpoint": "https://script.google.com/macros/s/AKfycbyY7uCEPmhqsTrgaKwMR0M-i0X1nsDmov-HoxdnAlGEzDJMjZdhbgsOEjDwDaBETym_9g/exec", "paperId": "hast-reading-3", "filename": "Aneen_HAST_Reading_Test_3.html", "title": "HAST Reading Practice 3"};
+const passages = [{"title": "Uncle Podger", "html": "\u003cp class=\"context\">From Three Men in a Boat by Jerome K. Jerome (1889), shortened. Aunt Podger's first name is Maria. The girl is the family's maid, and a rule is a ruler.\u003c/p>\u003cp>\u003cspan class=\"para\">1\u003c/span>You never saw such a commotion up and down a house, in all your life, as when my Uncle Podger undertook to do a job. A picture would have come home from the frame-maker's, waiting to be put up; and Aunt Podger would ask what was to be done with it, and Uncle Podger would say: \"Oh, you leave that to me. Don't you, any of you, worry yourselves about that. I'll do all that.\"\u003c/p>\u003cp>\u003cspan class=\"para\">2\u003c/span>And then he would take off his coat, and begin. He would send the girl out for nails, and then one of the boys after her to tell her what size to get; and, from that, he would gradually work down, and start the whole house.\u003c/p>\u003cp>\u003cspan class=\"para\">3\u003c/span>\"Now you go and get me my hammer, Will,\" he would shout; \"and you bring me the rule, Tom; and I shall want the stepladder, and I had better have a kitchen chair, too. And don't you go, Maria, because I shall want somebody to hold me the light. And Tom! Where's Tom? Tom, you come here; I shall want you to hand me up the picture.\"\u003c/p>\u003cp>\u003cspan class=\"para\">4\u003c/span>And then he would lift up the picture, and drop it, and it would come out of the frame, and he would try to save the glass, and cut himself; and then he would spring round the room, looking for his handkerchief. He could not find his handkerchief, because it was in the pocket of the coat he had taken off, and he did not know where he had put the coat, and all the house had to leave off looking for his tools, and start looking for his coat; while he would dance round and hinder them.\u003c/p>\u003cp>\u003cspan class=\"para\">5\u003c/span>\"Doesn't anybody in the whole house know where my coat is? Six of you! And you can't find a coat that I put down not five minutes ago!\"\u003c/p>\u003cp>\u003cspan class=\"para\">6\u003c/span>Then he'd get up, and find that he had been sitting on it, and would call out: \"Oh, you can give it up! I've found it myself now. Might just as well ask the cat to find anything as expect you people to find it.\"\u003c/p>\u003cp>\u003cspan class=\"para\">7\u003c/span>At last he would put the point of the nail on the wall with his left hand, and take the hammer in his right hand. And, with the first blow, he would smash his thumb, and drop the hammer, with a yell, on somebody's toes. Aunt Maria would mildly observe that, next time Uncle Podger was going to hammer a nail into the wall, she hoped he'd let her know in time, so that she could make arrangements to go and spend a week with her mother while it was being done.\u003c/p>\u003cp>\u003cspan class=\"para\">8\u003c/span>About midnight, the picture would be up, very crooked and insecure, the wall for yards round looking as if it had been smoothed down with a rake, and everybody dead beat and wretched, except Uncle Podger.\u003c/p>\u003cp>\u003cspan class=\"para\">9\u003c/span>\"There you are,\" he would say, surveying the mess he had made with evident pride. \"Why, some people would have had a man in to do a little thing like that!\"\u003c/p>"}, {"title": "The ring on the vase", "html": "\u003cp class=\"context\">Adapted from The Life of the Caterpillar by Jean-Henri Fabre, translated in 1916.\u003c/p>\u003cp>\u003cspan class=\"para\">1\u003c/span>Pine processionary caterpillars travel in single file. Each one walks on a thread of silk laid by those in front and adds a thread of its own. The first caterpillar chooses the way, and the rest follow.\u003c/p>\u003cp>\u003cspan class=\"para\">2\u003c/span>In January 1896 the French naturalist Jean-Henri Fabre watched a line of them climb a large vase that held a palm tree and begin walking around its rim. He waited until the leader had gone the whole way round. Then he brushed off the caterpillars that were still climbing, and scrubbed their silk from the sides of the vase. He now had a closed ring of caterpillars on a track 1.35 metres long. No caterpillar was first any more.\u003c/p>\u003cp>\u003cspan class=\"para\">3\u003c/span>Fabre expected them to circle for an hour, or perhaps two, before they noticed the mistake and climbed down. They kept it up for seven days. A green pine branch, which is their food, was placed less than a hand's width from the rim.\u003c/p>\u003cp>\u003cspan class=\"para\">4\u003c/span>On freezing nights they stopped and huddled in heaps. In the morning some of them found themselves off the track, and the ring was in two parts. Each part now had a caterpillar at the front that was free to go anywhere. Each one walked on until it met the tail of the other part, and the ring closed again.\u003c/p>\u003cp>\u003cspan class=\"para\">5\u003c/span>Fabre worked out that they had walked for 84 hours and gone round 335 times, a distance of 453 metres.\u003c/p>\u003cp>\u003cspan class=\"para\">6\u003c/span>A few caterpillars had strayed over the edge during the week and come back, leaving threads behind them. On the eighth day others came across those threads and followed them down. By sunset they were all in the nest.\u003c/p>\u003cp>\u003cspan class=\"para\">7\u003c/span>Fabre had wanted to know whether the caterpillars could learn from their trouble. He decided that they could not.\u003c/p>"}, {"title": "Six quotations about silence", "html": "\u003cp>\u003cb>I\u003c/b>&ensp;\"Give every man thy ear, but few thy voice.\"\u003cbr>\u003csmall>William Shakespeare, Hamlet\u003c/small>\u003c/p>\u003cp>\u003cb>II\u003c/b>&ensp;\"Blessed is the man who, having nothing to say, abstains from giving us wordy evidence of the fact.\"\u003cbr>\u003csmall>George Eliot, 1879\u003c/small>\u003c/p>\u003cp>\u003cb>III\u003c/b>&ensp;\"The cruellest lies are often told in silence.\"\u003cbr>\u003csmall>Robert Louis Stevenson, 1879\u003c/small>\u003c/p>\u003cp>\u003cb>IV\u003c/b>&ensp;\"He knew the precise psychological moment when to say nothing.\"\u003cbr>\u003csmall>Oscar Wilde, The Picture of Dorian Gray, 1891\u003c/small>\u003c/p>\u003cp>\u003cb>V\u003c/b>&ensp;\"Under all speech that is good for anything there lies a silence that is better.\"\u003cbr>\u003csmall>Thomas Carlyle, 1838\u003c/small>\u003c/p>\u003cp>\u003cb>VI\u003c/b>&ensp;\"Even a fool, when he holdeth his peace, is counted wise.\"\u003cbr>\u003csmall>Proverbs 17:28, King James Version, 1611\u003c/small>\u003c/p>"}, {"title": "Rain in four cities", "html": "\u003cp class=\"context\">Long-term averages from the Bureau of Meteorology. A rain day is a day with at least 1 mm of rain.\u003c/p>\u003cdiv class=\"table-wrap\">\u003ctable>\u003ccaption>Table 1. Average rain in a year\u003c/caption>\u003cthead>\u003ctr>\u003cth>City\u003c/th>\u003cth>Rainfall (mm)\u003c/th>\u003cth>Rain days\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>Sydney\u003c/td>\u003ctd>1213\u003c/td>\u003ctd>99.5\u003c/td>\u003c/tr>\u003ctr>\u003ctd>Melbourne\u003c/td>\u003ctd>648\u003c/td>\u003ctd>100.0\u003c/td>\u003c/tr>\u003ctr>\u003ctd>Perth\u003c/td>\u003ctd>868\u003c/td>\u003ctd>91.0\u003c/td>\u003c/tr>\u003ctr>\u003ctd>Darwin\u003c/td>\u003ctd>1732\u003c/td>\u003ctd>94.4\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"charttitle\">Graph 1. Average rainfall each month (mm)\u003c/p>\u003csvg class=\"chart\" viewBox=\"0 0 640 330\" role=\"img\" aria-label=\"Bar chart of average monthly rainfall in Perth and Darwin\">\u003crect x=\"44\" y=\"6\" width=\"12\" height=\"12\" fill=\"#113d66\"/>\u003ctext x=\"62\" y=\"17\">Perth\u003c/text>\u003crect x=\"124\" y=\"6\" width=\"12\" height=\"12\" fill=\"#e0a04a\"/>\u003ctext x=\"142\" y=\"17\">Darwin\u003c/text>\u003cline x1=\"44\" x2=\"640\" y1=\"290.0\" y2=\"290.0\" stroke=\"#7b8a99\"/>\u003ctext x=\"37\" y=\"294.0\" text-anchor=\"end\">0\u003c/text>\u003cline x1=\"44\" x2=\"640\" y1=\"261.6\" y2=\"261.6\" stroke=\"#dde3e9\"/>\u003cline x1=\"44\" x2=\"640\" y1=\"233.1\" y2=\"233.1\" stroke=\"#dde3e9\"/>\u003ctext x=\"37\" y=\"237.1\" text-anchor=\"end\">100\u003c/text>\u003cline x1=\"44\" x2=\"640\" y1=\"204.7\" y2=\"204.7\" stroke=\"#dde3e9\"/>\u003cline x1=\"44\" x2=\"640\" y1=\"176.2\" y2=\"176.2\" stroke=\"#dde3e9\"/>\u003ctext x=\"37\" y=\"180.2\" text-anchor=\"end\">200\u003c/text>\u003cline x1=\"44\" x2=\"640\" y1=\"147.8\" y2=\"147.8\" stroke=\"#dde3e9\"/>\u003cline x1=\"44\" x2=\"640\" y1=\"119.3\" y2=\"119.3\" stroke=\"#dde3e9\"/>\u003ctext x=\"37\" y=\"123.3\" text-anchor=\"end\">300\u003c/text>\u003cline x1=\"44\" x2=\"640\" y1=\"90.9\" y2=\"90.9\" stroke=\"#dde3e9\"/>\u003cline x1=\"44\" x2=\"640\" y1=\"62.4\" y2=\"62.4\" stroke=\"#dde3e9\"/>\u003ctext x=\"37\" y=\"66.4\" text-anchor=\"end\">400\u003c/text>\u003cline x1=\"44\" x2=\"640\" y1=\"34.0\" y2=\"34.0\" stroke=\"#dde3e9\"/>\u003crect x=\"50.0\" y=\"285.1\" width=\"17\" height=\"4.9\" fill=\"#113d66\"/>\u003crect x=\"68.5\" y=\"44.2\" width=\"17\" height=\"245.8\" fill=\"#e0a04a\"/>\u003ctext x=\"68.8\" y=\"308\" text-anchor=\"middle\">Jan\u003c/text>\u003crect x=\"99.7\" y=\"282.4\" width=\"17\" height=\"7.6\" fill=\"#113d66\"/>\u003crect x=\"118.2\" y=\"78.1\" width=\"17\" height=\"211.9\" fill=\"#e0a04a\"/>\u003ctext x=\"118.5\" y=\"308\" text-anchor=\"middle\">Feb\u003c/text>\u003crect x=\"149.3\" y=\"279.0\" width=\"17\" height=\"11.0\" fill=\"#113d66\"/>\u003crect x=\"167.8\" y=\"111.9\" width=\"17\" height=\"178.1\" fill=\"#e0a04a\"/>\u003ctext x=\"168.2\" y=\"308\" text-anchor=\"middle\">Mar\u003c/text>\u003crect x=\"199.0\" y=\"264.2\" width=\"17\" height=\"25.8\" fill=\"#113d66\"/>\u003crect x=\"217.5\" y=\"231.7\" width=\"17\" height=\"58.3\" fill=\"#e0a04a\"/>\u003ctext x=\"217.8\" y=\"308\" text-anchor=\"middle\">Apr\u003c/text>\u003crect x=\"248.7\" y=\"220.2\" width=\"17\" height=\"69.8\" fill=\"#113d66\"/>\u003crect x=\"267.2\" y=\"278.6\" width=\"17\" height=\"11.4\" fill=\"#e0a04a\"/>\u003ctext x=\"267.5\" y=\"308\" text-anchor=\"middle\">May\u003c/text>\u003crect x=\"298.3\" y=\"186.2\" width=\"17\" height=\"103.8\" fill=\"#113d66\"/>\u003crect x=\"316.8\" y=\"289.0\" width=\"17\" height=\"1.0\" fill=\"#e0a04a\"/>\u003ctext x=\"317.2\" y=\"308\" text-anchor=\"middle\">Jun\u003c/text>\u003crect x=\"348.0\" y=\"191.6\" width=\"17\" height=\"98.4\" fill=\"#113d66\"/>\u003crect x=\"366.5\" y=\"289.0\" width=\"17\" height=\"1.0\" fill=\"#e0a04a\"/>\u003ctext x=\"366.8\" y=\"308\" text-anchor=\"middle\">Jul\u003c/text>\u003crect x=\"397.7\" y=\"213.4\" width=\"17\" height=\"76.6\" fill=\"#113d66\"/>\u003crect x=\"416.2\" y=\"287.5\" width=\"17\" height=\"2.5\" fill=\"#e0a04a\"/>\u003ctext x=\"416.5\" y=\"308\" text-anchor=\"middle\">Aug\u003c/text>\u003crect x=\"447.3\" y=\"244.5\" width=\"17\" height=\"45.5\" fill=\"#113d66\"/>\u003crect x=\"465.8\" y=\"280.5\" width=\"17\" height=\"9.5\" fill=\"#e0a04a\"/>\u003ctext x=\"466.2\" y=\"308\" text-anchor=\"middle\">Sep\u003c/text>\u003crect x=\"497.0\" y=\"259.0\" width=\"17\" height=\"31.0\" fill=\"#113d66\"/>\u003crect x=\"515.5\" y=\"250.6\" width=\"17\" height=\"39.4\" fill=\"#e0a04a\"/>\u003ctext x=\"515.8\" y=\"308\" text-anchor=\"middle\">Oct\u003c/text>\u003crect x=\"546.7\" y=\"277.7\" width=\"17\" height=\"12.3\" fill=\"#113d66\"/>\u003crect x=\"565.2\" y=\"206.7\" width=\"17\" height=\"83.3\" fill=\"#e0a04a\"/>\u003ctext x=\"565.5\" y=\"308\" text-anchor=\"middle\">Nov\u003c/text>\u003crect x=\"596.3\" y=\"282.1\" width=\"17\" height=\"7.9\" fill=\"#113d66\"/>\u003crect x=\"614.8\" y=\"144.6\" width=\"17\" height=\"145.4\" fill=\"#e0a04a\"/>\u003ctext x=\"615.2\" y=\"308\" text-anchor=\"middle\">Dec\u003c/text>\u003c/svg>"}, {"title": "Mending Wall", "html": "\u003cp class=\"context\">By the American poet Robert Frost (1914). The speaker and his neighbour meet each spring to repair the stone wall between their farms.\u003c/p>\u003cp class=\"verse\">\u003cspan class=\"vl\">\u003cspan>Something there is that doesn't love a wall,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>That sends the frozen-ground-swell under it,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>And spills the upper boulders in the sun;\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>And makes gaps even two can pass abreast.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>The work of hunters is another thing:\u003c/span>\u003ci>5\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>I have come after them and made repair\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Where they have left not one stone on a stone,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>But they would have the rabbit out of hiding,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>To please the yelping dogs. The gaps I mean,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>No one has seen them made or heard them made,\u003c/span>\u003ci>10\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>But at spring mending-time we find them there.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>I let my neighbour know beyond the hill;\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>And on a day we meet to walk the line\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>And set the wall between us once again.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>We keep the wall between us as we go.\u003c/span>\u003ci>15\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>To each the boulders that have fallen to each.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>And some are loaves and some so nearly balls\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>We have to use a spell to make them balance:\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>\"Stay where you are until our backs are turned!\"\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>We wear our fingers rough with handling them.\u003c/span>\u003ci>20\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Oh, just another kind of out-door game,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>One on a side. It comes to little more:\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>There where it is we do not need the wall:\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>He is all pine and I am apple orchard.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>My apple trees will never get across\u003c/span>\u003ci>25\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>And eat the cones under his pines, I tell him.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>He only says, \"Good fences make good neighbours.\"\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Spring is the mischief in me, and I wonder\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>If I could put a notion in his head:\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>\"Why do they make good neighbours? Isn't it\u003c/span>\u003ci>30\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Where there are cows? But here there are no cows.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Before I built a wall I'd ask to know\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>What I was walling in or walling out,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>And to whom I was like to give offence.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Something there is that doesn't love a wall,\u003c/span>\u003ci>35\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>That wants it down.\" I could say \"Elves\" to him,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>But it's not elves exactly, and I'd rather\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>He said it for himself. I see him there\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Bringing a stone grasped firmly by the top\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>In each hand, like an old-stone savage armed.\u003c/span>\u003ci>40\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>He moves in darkness as it seems to me,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Not of woods only and the shade of trees.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>He will not go behind his father's saying,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>And he likes having thought of it so well\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>He says again, \"Good fences make good neighbours.\"\u003c/span>\u003ci>45\u003c/i>\u003c/span>\u003c/p>"}, {"title": "Two views of the kangaroo", "html": "\u003ch3>Text A\u003c/h3>\u003cp class=\"context\">From James Cook's journal, June 1770, with modern spelling.\u003c/p>\u003cp>I saw one of the animals myself this morning, a little way from the ship. It was of a light mouse colour and the full size of a greyhound, and shaped in every respect like one, with a long tail which it carried like a greyhound. In short, I should have taken it for a wild dog, but for its walking or running, in which it jumped like a hare or deer.\u003c/p>\u003cp>Another of them was seen today by some of our people. They described them as having very small legs, and the print of the feet like that of a goat. But this I could not see myself, because the ground was hard and the length of the grass hindered my seeing its legs.\u003c/p>\u003ch3>Text B\u003c/h3>\u003cp class=\"context\">From The Kangaroo by Barron Field, a judge in Sydney (1819).\u003c/p>\u003cp class=\"verse\">\u003cspan class=\"vl\">\u003cspan>To describe thee, it is hard:\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Converse of the camélopard,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Which beginneth camel-wise,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>But endeth of the panther size,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Thy fore half, it would appear,\u003c/span>\u003ci>5\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Had belong'd to some \"small deer,\"\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Such as liveth in a tree;\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>By thy hinder, thou should'st be\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>A large animal of chace,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Bounding o'er the forest's space;\u003c/span>\u003ci>10\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Join'd by some divine mistake,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>None but Nature's hand can make,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Nature, in her wisdom's play,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>On Creation's holiday.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>For howsoe'er anomalous,\u003c/span>\u003ci>15\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Thou yet art not incongruous,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Repugnant or preposterous.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Better-proportion'd animal,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>More graceful or ethereal,\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Was never follow'd by the hound,\u003c/span>\u003ci>20\u003c/i>\u003c/span>\u003cspan class=\"vl\">\u003cspan>With fifty steps to thy one bound.\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Thou can'st not be amended: no;\u003c/span>\u003c/span>\u003cspan class=\"vl\">\u003cspan>Be as thou art; thou best art so.\u003c/span>\u003c/span>\u003c/p>\u003cp class=\"context\">camélopard: giraffe. hinder: back half. chace: hunting. anomalous: not fitting the usual pattern. incongruous: made of parts that don't belong together. amended: improved.\u003c/p>"}];
+const questions = [{"stem": "The word \"would\" is repeated all through the passage. It shows that these events", "skill": "Language", "reason": "\"As when my Uncle Podger undertook to do a job\" tells you this is what always happened. \"Would\" here means used to.", "answer": "C", "options": ["were made up by the narrator.", "were planned but never really happened.", "took place whenever he did a job.", "were described by Aunt Podger."], "passage": 0}, {"stem": "Which detail best shows that Uncle Podger's promise in paragraph 1 is not kept?", "skill": "Evidence", "reason": "The promise is \"I'll do all that\". Starting the whole house means everyone else is working. The other details show him starting, making a mess and being proud of it, and none of them show who did the work.", "answer": "A", "options": ["\"from that, he would gradually work down, and start the whole house\"", "\"he would take off his coat, and begin\"", "\"he would spring round the room, looking for his handkerchief\"", "\"surveying the mess he had made with evident pride\""], "passage": 0}, {"stem": "In paragraph 4, \"dance\" suggests that Uncle Podger is", "skill": "Language", "reason": "The rest of the phrase is \"and hinder them\". He is moving about a lot and making the search slower. Nothing says he is happy.", "answer": "B", "options": ["enjoying the search for his coat.", "darting about and getting in the way.", "hopping about because his hand is hurt.", "showing the others where to look."], "passage": 0}, {"stem": "Why is \"I've found it myself now\" (paragraph 6) funny?", "skill": "Inference", "reason": "He only finds the coat because he stands up from it. He caused the problem and then blames everybody else for not solving it.", "answer": "D", "options": ["He is glad to have beaten the rest of the family.", "He had been told where it was five minutes before.", "He had asked the cat to help him to look for it.", "He takes credit for finding what he was sitting on."], "passage": 0}, {"stem": "Aunt Maria's remark in paragraph 7 shows that she", "skill": "Tone", "reason": "\"Mildly observe\" gives you the tone. She isn't planning a trip. She's saying that living through one of his jobs is unbearable, and saying it politely.", "answer": "D", "options": ["is arranging to visit her mother quite soon.", "is upset about the injury to his thumb.", "is asking him to let someone else do it.", "is complaining without starting an argument."], "passage": 0}, {"stem": "What is the effect of leaving \"except Uncle Podger\" to the end of paragraph 8?", "skill": "Structure", "reason": "Everybody is \"dead beat and wretched\" and then you find out he isn't. The next paragraph backs this up with \"evident pride\".", "answer": "B", "options": ["It shows that he alone did any work.", "It sets his mood against everyone else's.", "It shows that he alone went to bed.", "It hints that he knows the job has failed."], "passage": 0}, {"stem": "What point is Uncle Podger making in his last sentence?", "skill": "Viewpoint", "reason": "\"Some people would have had a man in\" means other people would have hired somebody. He thinks he's better than them. Only the reader sees how badly it went.", "answer": "A", "options": ["He has managed it without paying for help.", "He wishes that he had paid for some help.", "The job turned out to be a difficult one.", "The family should have given him more help."], "passage": 0}, {"stem": "Why did Fabre scrub the silk from the sides of the vase?", "skill": "Inference", "reason": "Paragraph 1 says they walk on silk laid by those in front. With the silk gone from the sides, the only trail left was the ring. He had already brushed the climbers off, so that wasn't the reason.", "answer": "C", "options": ["To stop others from climbing up", "To make the sides too slippery", "To leave no trail that led down", "To see the ring more clearly"], "passage": 1}, {"stem": "Why does it matter that \"No caterpillar was first any more\"?", "skill": "Inference", "reason": "Go back to paragraph 1. \"The first caterpillar chooses the way, and the rest follow.\" With nobody first, everyone is following and nobody is choosing.", "answer": "A", "options": ["None of them was choosing the way.", "None of them was laying down silk.", "None of them could see the food.", "None of them was able to rest."], "passage": 1}, {"stem": "What do the events in paragraph 4 show?", "skill": "Evidence", "reason": "Each leader \"was free to go anywhere\" and still walked until it \"met the tail of the other part\". They had their chance and the ring closed again.", "answer": "D", "options": ["The cold made them forget where they had been going.", "The caterpillars preferred to walk in two groups.", "The ring broke because the leaders wanted to escape.", "Having a leader was not enough to break the ring."], "passage": 1}, {"stem": "The pine branch is mentioned mainly to show that the caterpillars", "skill": "Purpose", "reason": "It was \"less than a hand's width from the rim\" and they circled for seven days anyway. The passage never says they couldn't smell it, so that option goes too far.", "answer": "B", "options": ["were being looked after by Fabre.", "went without food that was very close.", "could not smell food from the rim.", "had already eaten before they set out."], "passage": 1}, {"stem": "How did the caterpillars finally get down?", "skill": "Inference", "reason": "They \"came across those threads and followed them down\". It's the same habit that trapped them, and the last paragraph says they learnt nothing.", "answer": "C", "options": ["By learning from a week of mistakes", "By being led by one that knew the way", "By following threads, as they had before", "By getting too tired to hold on any longer"], "passage": 1}, {"stem": "Which result would be the best reason to doubt Fabre's decision in paragraph 7?", "skill": "Application", "reason": "He decided they couldn't learn from their trouble. Leaving much faster the second time would look like learning. The nine day result would support him.", "answer": "C", "options": ["Other kinds of caterpillar were found to walk in single file.", "The distance they had walked was 480 metres and not 453.", "The same caterpillars left the rim within an hour next time.", "A longer line of caterpillars kept circling for nine days."], "passage": 1}, {"stem": "Quotation I advises a person to", "skill": "Main idea", "reason": "\"Every man\" goes with \"thy ear\" and \"few\" goes with \"thy voice\". It doesn't say anything about trusting them.", "answer": "D", "options": ["speak to many and listen to few.", "hear both sides before deciding.", "trust few of the people they hear.", "listen to many and speak to few."], "passage": 2}, {"stem": "In quotation II, what is \"the fact\"?", "skill": "Language", "reason": "\"The fact\" points back to \"having nothing to say\". If he talked on and on, he would be proving it.", "answer": "A", "options": ["that the man has nothing to say", "that the man talks far too much", "that the man has been blessed", "that the man is telling the truth"], "passage": 2}, {"stem": "Quotation IV suggests that saying nothing can be", "skill": "Inference", "reason": "He \"knew the precise\" moment. Knowing exactly when to do something is a skill. Nothing tells you if he was being kind.", "answer": "B", "options": ["a mistake.", "a skill.", "a kindness.", "a weakness."], "passage": 2}, {"stem": "Which situation fits quotation III best?", "skill": "Application", "reason": "The lie has to be told by staying silent and it has to be cruel. Ruby knows the truth, and keeping quiet lets Sam take the blame. The made up story is a spoken lie.", "answer": "A", "options": ["Ruby says nothing while Sam is blamed for what she did.", "Ruby tells the teacher a made up story to get Sam in trouble.", "Ruby says nothing because she isn't sure who did it.", "Ruby won't tell Sam a secret that she promised to keep."], "passage": 2}, {"stem": "According to quotation V, speech that is \"good for anything\"", "skill": "Inference", "reason": "\"Under all speech\" puts the silence beneath the speech, so they're both there. It says silence is better and it still calls the speech good.", "answer": "C", "options": ["should be swapped for complete silence.", "is better when it is kept short.", "has something better underneath it.", "comes only from silent people."], "passage": 2}, {"stem": "Which idea is supported by both quotation II and quotation VI?", "skill": "Synthesis", "reason": "In II the man who holds back is \"blessed\". In VI the fool is \"counted wise\", which means other people think he is. In VI the fool does stop talking, so foolish people can't always be the ones who don't.", "answer": "D", "options": ["People who are silent usually have more to say.", "People who are foolish never know when to stop talking.", "People who are wise have no reason to speak.", "People may think better of you if you don't speak."], "passage": 2}, {"stem": "\"It rains on more days in Melbourne than in Sydney, so Melbourne must get more rain.\" What does Table 1 show?", "skill": "Data", "reason": "99.5 and 100.0 are nearly the same number of days. 1213 mm is nearly double 648 mm. Counting days doesn't tell you how much fell.", "answer": "B", "options": ["Melbourne has many more days, but Sydney gets more rain.", "The days are almost equal, but Sydney gets far more rain.", "Sydney has many more days, and it also gets more rain.", "The days are almost equal, and so is the amount of rain."], "passage": 3}, {"stem": "On a typical rain day, which city gets the least rain?", "skill": "Data", "reason": "Divide the rainfall by the rain days. Melbourne is about 6.5 mm, Perth about 9.5, Sydney about 12 and Darwin about 18. Perth has the fewest rain days, which is a different question.", "answer": "B", "options": ["Sydney", "Melbourne", "Perth", "Darwin"], "passage": 3}, {"stem": "In which month are the rainfall figures for Perth and Darwin closest?", "skill": "Data", "reason": "You need the smallest gap between the two bars. In October they're about 55 and 69. In April the gap is nearly 60, even though the bars look like they're about to cross.", "answer": "D", "options": ["April", "May", "September", "October"], "passage": 3}, {"stem": "Which statement is supported by Graph 1?", "skill": "Data", "reason": "Perth peaks at about 180 mm in June and Darwin gets about 255 mm in December. Perth is ahead only from May to September, which is five months.", "answer": "A", "options": ["Perth's wettest month gets less rain than Darwin does in December.", "Darwin's driest month gets more rain than Perth's driest month.", "Perth and Darwin both get most of their rain in the same months.", "Perth gets more rain than Darwin does in eight of the months."], "passage": 3}, {"stem": "Use both the table and the graph. What is most likely true of Darwin's 94.4 rain days?", "skill": "Synthesis", "reason": "The graph shows nearly all the rain from November to March and almost none from May to August. Its rain days are heavy too, at about 18 mm each.", "answer": "A", "options": ["Most of them fall from November to March.", "They are spread evenly through the year.", "Most of them fall from May to September.", "They are mostly days of very light rain."], "passage": 3}, {"stem": "In lines 1 to 4, what makes the gaps in the wall?", "skill": "Comprehension", "reason": "\"Sends the frozen-ground-swell under it\" is the cause, because frozen ground swells up and tips the stones off. The hunters come next, and the speaker says they're \"another thing\". The two people in line 4 can fit through the gap once it's there.", "answer": "C", "options": ["hunters chasing rabbits", "the neighbour's pine trees", "frozen ground that swells", "two people walking past"], "passage": 4}, {"stem": "When the speaker says \"My apple trees will never get across / And eat the cones under his pines\" (lines 25 and 26), he is", "skill": "Tone", "reason": "Trees can't walk or eat, so he isn't serious. Line 23 tells you what he means. \"There where it is we do not need the wall.\"", "answer": "D", "options": ["warning that his trees are spreading.", "offering to share his apples each year.", "complaining that the pines are in his way.", "joking that the wall has no purpose."], "passage": 4}, {"stem": "Which line shows that the speaker helps to keep the wall going, even though he questions it?", "skill": "Evidence", "reason": "He is the one who contacts the neighbour to set up the repair. The line that starts \"Before I built a wall\" shows him questioning it, which is the other half.", "answer": "B", "options": ["\"Before I built a wall I'd ask to know\"", "\"I let my neighbour know beyond the hill\"", "\"He is all pine and I am apple orchard\"", "\"And some are loaves and some so nearly balls\""], "passage": 4}, {"stem": "By the end, why does the neighbour repeat \"Good fences make good neighbours\"?", "skill": "Character", "reason": "\"He will not go behind his father's saying\" means he won't look past it or question it. He \"likes having thought of it so well\", but it was never his thought.", "answer": "B", "options": ["He has thought it through carefully and now agrees.", "He is holding on to what his father told him.", "He wants the speaker to like him better.", "He is making fun of the speaker's question."], "passage": 4}, {"stem": "The comparison to \"an old-stone savage armed\" (line 40) suggests that the neighbour", "skill": "Language", "reason": "The next line says \"He moves in darkness\", and \"not of woods only\", so the darkness is in how he thinks. He's only carrying stones to fix the wall.", "answer": "A", "options": ["is stuck in a very old way of thinking.", "is about to attack him with both of the stones.", "is stronger than he first appeared.", "is angry about being questioned."], "passage": 4}, {"stem": "The speaker's attitude to his neighbour is best described as", "skill": "Tone", "reason": "\"Spring is the mischief in me\" shows he's having fun with it. \"I'd rather he said it for himself\" shows he wishes the man would think. Neither is strong enough for bitter or frightened.", "answer": "D", "options": ["bitter and quite unforgiving.", "frightened and rather suspicious.", "respectful and eager to agree.", "amused and a little frustrated."], "passage": 4}, {"stem": "Why does Cook compare the animal to so many others in Text A?", "skill": "Inference", "reason": "He has to build a picture from animals people already know. \"I should have taken it for a wild dog, but for\" means he decided it was not one.", "answer": "C", "options": ["He believes that it is a wild dog.", "He thinks it is a mix of animals.", "His readers have never seen one.", "His men disagree about its size."], "passage": 5}, {"stem": "How does Cook treat what his men told him about the footprint?", "skill": "Evidence", "reason": "\"But this I could not see myself, because the ground was hard.\" He doesn't say they're wrong and he doesn't say they're right.", "answer": "C", "options": ["He reports it and says they must be wrong.", "He accepts it because several men saw it.", "He reports it and says he couldn't check it.", "He checks it against a print he had found."], "passage": 5}, {"stem": "Lines 2 to 4 of Text B call the kangaroo the \"converse\" of a giraffe. This is because the kangaroo is", "skill": "Language", "reason": "The giraffe starts camel sized and ends panther sized, so it gets smaller. Lines 5 to 9 say the kangaroo's front belongs to a small deer and its back to a large animal. Converse means the opposite.", "answer": "B", "options": ["large at the front and small at the back.", "small at the front and large at the back.", "shaped like a camel but sized like a panther.", "spotted at the front and plain at the back."], "passage": 5}, {"stem": "\"divine mistake\" (line 11 of Text B) suggests that the kangaroo", "skill": "Inference", "reason": "\"Mistake\" is softened by \"divine\", and then the poem says it is \"not incongruous\" and \"thou best art so\". \"Thou can'st not be amended\" rules out improving it.", "answer": "A", "options": ["looks wrong but turns out to be right.", "should never have been made at all.", "was finished in a hurry on a holiday.", "will be improved by Nature later on."], "passage": 5}, {"stem": "What does Text B contain that Text A does not?", "skill": "Synthesis", "reason": "\"Better-proportion'd animal\" is praise. Cook describes and never says if he likes it. Both texts compare it to other animals, describe the jumping and mention size.", "answer": "D", "options": ["a comparison with a different kind of animal", "a description of how it moves", "a mention of how big it is", "a judgement that the animal is well made"], "passage": 5}];
+const letters = ["A", "B", "C", "D"];
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const student = (params.get("student") || "").trim();
+const linked = Boolean(student) && params.get("paper") === config.paperId && /^https?:$/.test(location.protocol);
+const key = "gribbin:reading:" + config.paperId + ":" + (linked ? student.toLowerCase() : "guest");
+let attempt = restore();
+let showing = null;
+let timer = null;
+let sending = false;
+const choices = [];
+
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if (saved && Number.isFinite(saved.started) &&
+        Array.isArray(saved.answers) && saved.answers.length === questions.length &&
+        saved.answers.every((value) => value === null || letters.includes(value)) &&
+        Array.isArray(saved.flags) && saved.flags.length === questions.length &&
+        Number.isInteger(saved.index) && saved.index >= 0 && saved.index < questions.length &&
+        (saved.finished === null || (Number.isFinite(saved.finished) && saved.finished >= saved.started))) return saved;
+  } catch {}
+  return null;
+}
+
+function persist() {
+  try {
+    localStorage.setItem(key, JSON.stringify(attempt));
+  } catch {
+    $("save-note").textContent = "This browser can’t save your answers between visits.";
+  }
+}
+
+function formatTime(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+function stats() {
+  const skills = {};
+  const wrong = [];
+  let correct = 0;
+  let answered = 0;
+  questions.forEach((q, index) => {
+    const picked = attempt.answers[index];
+    if (picked !== null) answered += 1;
+    const group = skills[q.skill] ?? (skills[q.skill] = {c: 0, t: 0});
+    group.t += 1;
+    if (picked === q.answer) {
+      group.c += 1;
+      correct += 1;
+    } else {
+      wrong.push({q: index + 1, picked, correct: q.answer, skill: q.skill,
+        issue: picked === null ? "Unanswered" : q.skill, explanation: q.reason});
+    }
+  });
+  return {correct, answered, skills, wrong};
+}
+
+function updateNumbers() {
+  let answered = 0;
+  attempt.answers.forEach((value, index) => {
+    if (value !== null) answered += 1;
+    const button = numberButtons[index];
+    button.classList.toggle("answered", value !== null);
+    button.classList.toggle("flagged", attempt.flags[index]);
+    const state = value === null ? "unanswered" : "answered";
+    button.setAttribute("aria-label", "Question " + (index + 1) + ", " + state + (attempt.flags[index] ? ", flagged" : ""));
+    if (index === attempt.index) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
+  $("progress").textContent = answered + " of " + questions.length + " answered";
+}
+
+function renderQuestion() {
+  const q = questions[attempt.index];
+  const locked = attempt.finished !== null;
+  if (showing !== q.passage) {
+    const text = passages[q.passage];
+    $("text-title").textContent = text.title;
+    $("passage").innerHTML = text.html;
+    $("reading").scrollTop = 0;
+    showing = q.passage;
+  }
+  $("qnumber").textContent = "Question " + (attempt.index + 1) + " of " + questions.length;
+  $("stem").textContent = q.stem;
+  $("flag").hidden = locked;
+  $("flag").setAttribute("aria-pressed", String(attempt.flags[attempt.index]));
+  $("flag").textContent = attempt.flags[attempt.index] ? "Flagged" : "Flag";
+  $("previous").disabled = attempt.index === 0;
+  $("next").disabled = attempt.index === questions.length - 1;
+  choices.forEach(({label, input, copy}, index) => {
+    const letter = letters[index];
+    const picked = attempt.answers[attempt.index] === letter;
+    copy.textContent = q.options[index];
+    input.checked = picked;
+    input.disabled = locked;
+    label.classList.toggle("correct", locked && q.answer === letter);
+    label.classList.toggle("wrong", locked && picked && q.answer !== letter);
+  });
+  $("explanation").hidden = !locked;
+  $("explanation").textContent = locked ? "Answer " + q.answer + ". " + q.reason : "";
+  $("finish").textContent = locked ? "Results" : "Submit test";
+  updateNumbers();
+}
+
+function openTest() {
+  $("start").hidden = true;
+  $("results").hidden = true;
+  $("test").hidden = false;
+  renderQuestion();
+  if (attempt.finished === null) {
+    clearInterval(timer);
+    timer = setInterval(tick, 1000);
+  }
+}
+
+// Counts time with the page open, for the tutor's record only.
+function tick() {
+  if (!attempt || attempt.finished !== null || document.hidden) return;
+  attempt.active = (attempt.active || 0) + 1;
+  if (attempt.active % 10 === 0) persist();
+}
+
+function move(index) {
+  if (index < 0 || index >= questions.length) return;
+  attempt.index = index;
+  persist();
+  renderQuestion();
+  $("stem").focus();
+}
+
+function markAnswer(letter) {
+  if (attempt.finished !== null) return;
+  attempt.answers[attempt.index] = letter;
+  persist();
+  updateNumbers();
+}
+
+function begin() {
+  if (!attempt) {
+    attempt = {
+      started: Date.now(), finished: null, active: 0, index: 0, answers: Array(questions.length).fill(null),
+      flags: Array(questions.length).fill(false), sent: false, saveUncertain: false,
+    };
+    persist();
+  }
+  openTest();
+  if (attempt.finished === null) $("stem").focus();
+}
+
+function finish() {
+  if (attempt.finished !== null || stats().answered < questions.length) return;
+  attempt.finished = Date.now();
+  persist();
+  if ($("confirm").open) {
+    $("confirm").returnValue = "back";
+    $("confirm").close();
+  }
+  renderResults();
+  if (linked) void sendResult();
+}
+
+function renderResults() {
+  clearInterval(timer);
+  $("start").hidden = true;
+  $("test").hidden = true;
+  $("results").hidden = false;
+  const result = stats();
+  $("score").textContent = result.correct + " / " + questions.length;
+  $("result-note").textContent = "Open Review answers to see why each answer is right.";
+  const table = document.createElement("table");
+  const body = document.createElement("tbody");
+  for (const [skill, score] of Object.entries(result.skills)) {
+    const row = document.createElement("tr");
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.textContent = skill;
+    const count = document.createElement("td");
+    count.textContent = score.c + " / " + score.t;
+    row.append(name, count);
+    body.append(row);
+  }
+  table.setAttribute("aria-label", "Scores by skill");
+  table.append(body);
+  $("skills").replaceChildren(table);
+  syncSendState();
+  $("score").focus();
+}
+
+function elapsed() {
+  return attempt.active || 0;
+}
+
+function readingPayload() {
+  const result = stats();
+  return {
+    nameKey: student,
+    paperId: config.paperId,
+    score: result.correct, outOf: questions.length, timeUsedSec: elapsed(),
+    perSkillJson: result.skills,
+    answersJson: Object.fromEntries(attempt.answers.map((letter, index) => [index + 1, letter])),
+    wrongJson: result.wrong,
+  };
+}
+
+function syncSendState() {
+  $("save-result").hidden = !linked || attempt.sent;
+  $("save-result").disabled = sending;
+  $("sent").textContent = attempt.sent ? "Saved to Gribbin." :
+    sending ? "Saving…" : attempt.saveUncertain ? "Save unconfirmed. You can also download the result." : "";
+}
+
+async function callPortal(action, payload) {
+  const response = await fetch(config.endpoint, {
+    method: "POST", headers: {"Content-Type": "text/plain"}, redirect: "follow",
+    signal: AbortSignal.timeout(20000),
+    body: JSON.stringify({action, payload}),
+  });
+  if (!response.ok) throw Error("Save was not confirmed");
+  const data = await response.json();
+  if (!data.success) throw Error("Save was not confirmed");
+  return data.data;
+}
+
+function hasResult(context) {
+  return (context?.assignments || []).some((task) =>
+    task.sourceId === config.paperId && String(task.status).toLowerCase() === "submitted"
+  ) || (context?.readingHistory || []).some((result) => result.paperId === config.paperId);
+}
+
+async function sendResult() {
+  if (!linked || attempt.finished === null || attempt.sent || sending) return;
+  sending = true;
+  syncSendState();
+  try {
+    const context = await callPortal("login", {name: student});
+    if (!hasResult(context)) {
+      const assigned = (context?.assignments || []).some((task) =>
+        task.sourceId === config.paperId && task.type === "reading"
+      );
+      if (!assigned || !context.profile?.nameKey) throw Error("Assignment unavailable");
+      await callPortal("submitReading", {...readingPayload(), nameKey: context.profile.nameKey});
+    }
+    attempt.sent = true;
+    attempt.saveUncertain = false;
+  } catch {
+    attempt.saveUncertain = true;
+  } finally {
+    sending = false;
+    persist();
+    syncSendState();
+  }
+}
+
+function downloadResult() {
+  const result = readingPayload();
+  const heading = config.title + "\n" + result.score + " / " + result.outOf + " · " + formatTime(result.timeUsedSec);
+  const answers = questions.map((q, i) => (i + 1) + ". " + (attempt.answers[i] || "—") + "  (key " + q.answer + ")");
+  const file = new Blob([[heading, "", ...answers].join("\n")], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = config.paperId + "-result.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+letters.forEach((letter) => {
+  const label = document.createElement("label");
+  label.className = "option";
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "answer";
+  input.value = letter;
+  input.addEventListener("change", () => markAnswer(letter));
+  const name = document.createElement("strong");
+  name.textContent = letter;
+  const copy = document.createElement("span");
+  label.append(input, name, copy);
+  $("options").append(label);
+  choices.push({label, input, copy});
+});
+const numberButtons = questions.map((_, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = String(index + 1);
+  button.addEventListener("click", () => move(index));
+  $("numbers").append(button);
+  return button;
+});
+
+$("begin").addEventListener("click", begin);
+$("previous").addEventListener("click", () => move(attempt.index - 1));
+$("next").addEventListener("click", () => move(attempt.index + 1));
+$("flag").addEventListener("click", () => {
+  if (attempt.finished !== null) return;
+  attempt.flags[attempt.index] = !attempt.flags[attempt.index];
+  persist();
+  renderQuestion();
+});
+$("finish").addEventListener("click", () => {
+  if (attempt.finished !== null) return renderResults();
+  const blank = attempt.answers.flatMap((value, index) => value === null ? [index + 1] : []);
+  $("confirm-heading").textContent = blank.length ? "Not finished yet" : "Submit test?";
+  $("confirm-note").textContent = blank.length ? "Still to answer: " + blank.join(", ") + "." : "You can't change your answers after this.";
+  $("confirm").querySelector('[value="submit"]').hidden = blank.length > 0;
+  $("confirm").returnValue = "back";
+  $("confirm").showModal();
+});
+$("confirm").addEventListener("close", () => {
+  if ($("confirm").returnValue === "submit") finish();
+});
+$("review").addEventListener("click", () => {
+  openTest();
+  $("stem").focus();
+});
+$("download").addEventListener("click", downloadResult);
+$("save-result").addEventListener("click", sendResult);
+if (linked) $("dashboard").href = "index.html?student=" + encodeURIComponent(student);
+
+if (attempt?.finished != null) renderResults();
+else if (attempt) $("begin").textContent = "Resume test";
+</script>
+</body>
+</html>

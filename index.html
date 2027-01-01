@@ -1198,7 +1198,7 @@ function taskEl(task, done) {
 
 function taskActionLabel(task, source) {
   const name = rowKey(student.nameKey);
-  if (source === "hast-reading-2") {
+  if (source === "hast-reading-2" || source === "hast-reading-3") {
     const attempt = safe(lsGet("gribbin:reading:" + source + ":" + name));
     if (Number.isFinite(attempt?.finished)) return "Results";
     if (Number.isFinite(attempt?.started)) return "Resume";
